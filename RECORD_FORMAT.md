@@ -6,7 +6,7 @@ This document describes the file that records governance decisions and the proce
 
 All example values are synthetic. The machine-readable test vectors in [`test-vectors/record-format-v2.json`](test-vectors/record-format-v2.json) were produced by one implementation and reproduced by a second, independent one (see [Test vectors](#12-test-vectors)).
 
-Contents: [1 Conventions](#1-conventions) · [2 The file](#2-the-file) · [3 Sections](#3-sections) · [4 Recipients and the content key](#4-recipients-and-the-content-key) · [5 Writer keys and signatures](#5-writer-keys-and-signatures) · [6 Integrity tree, version 2](#6-integrity-tree-version-2) · [7 The audit chain](#7-the-audit-chain) · [8 The decision record](#8-the-decision-record) (with [8.1 The resolution record](#81-the-resolution-record)) · [9 Policy bundle and graph-data hashes](#9-policy-bundle-and-graph-data-hashes) · [10 Integrity modes and witnesses](#10-integrity-modes-and-witnesses) · [11 The verification procedure](#11-the-verification-procedure) · [12 Test vectors](#12-test-vectors) · [13 Versioning and what this document does not cover](#13-versioning-and-what-this-document-does-not-cover)
+Contents: [1 Conventions](#1-conventions) · [2 The file](#2-the-file) · [3 Sections](#3-sections) · [4 Recipients and the content key](#4-recipients-and-the-content-key) · [5 Writer keys and signatures](#5-writer-keys-and-signatures) · [6 Integrity tree, version 2](#6-integrity-tree-version-2) · [7 The audit chain](#7-the-audit-chain) · [8 The decision record](#8-the-decision-record) (with [8.1 The resolution record](#81-the-resolution-record)) · [9 Policy bundle and graph-data hashes](#9-policy-bundle-and-graph-data-hashes) (with [9.1 The policy bundle's byte encoding](#91-the-policy-bundles-byte-encoding)) · [10 Integrity modes and witnesses](#10-integrity-modes-and-witnesses) · [11 The verification procedure](#11-the-verification-procedure) · [12 Test vectors](#12-test-vectors) · [13 Versioning and what this document does not cover](#13-versioning-and-what-this-document-does-not-cover)
 
 ---
 
@@ -144,7 +144,7 @@ message Metadata {
 message PolicyBundleSet { repeated PolicyBundle bundles = 1; }
 message PolicyBundle {
   bytes  bundle_hash             = 1;   // SHA-256 of bundle_data, 32 bytes
-  bytes  bundle_data             = 2;   // the policy bundle, as bytes; its content is not interpreted here
+  bytes  bundle_data             = 2;   // the policy bundle, as bytes; its byte encoding is in section 9.1; its modules are not interpreted here
   string version_label           = 3;
   int64  activated_at_unix_nanos = 4;
   int64  superseded_at_unix_nanos = 5;  // 0 while in force
@@ -423,6 +423,8 @@ A resolution is a JSON document, encoded as in the opening paragraph of section 
 
 **Policy bundle.** `bundle_hash` is `SHA256(bundle_data)`. Every `policy_bundle_sha256` a record names must be the hash of a bundle held in `POLICY_BUNDLE`, whose stored bytes hash to it, except the literal `policy-bundle-unavailable`. A bundle whose stored bytes do not hash to its `bundle_hash` is an error whether or not a record names it.
 
+**The bytes of a bundle.** Section 9.1 gives the encoding of `bundle_data` and the rules for a bundle that is not in it.
+
 **Graph data: the canonical encoding.** `graph_data_sha256` is `SHA256` of the **canonical protobuf encoding** of the `GraphData` message in force. This is the one place where a verifier must *write* a protobuf, not read one, so the encoding is fixed here. It is the ordinary proto3 binary encoding with these rules:
 
 1. Fields are written in ascending field-number order.
@@ -437,6 +439,55 @@ The vector file gives a small `GraphData` and its canonical bytes and hash (`670
 **Resolving a recorded hash.** A record's `graph_data_sha256` resolves if it equals the hash of the artifact's current `GRAPH_DATA`, or if `METADATA` holds an attribute `graph_data_history/<that hash>` whose base64 decodes to bytes that hash to the same value. A history entry whose bytes do not hash to their key is an error.
 
 **The current graph is tied to the last decision.** The `graph_data_sha256` of the **last decision record** — the last entry whose inline decision is a decision record (section 8), skipping any resolution (section 8.1) that follows it — must equal the hash of the current `GRAPH_DATA`, and must not be empty. Without this, an altered current graph would still appear to resolve through the earlier versions kept in the history. A resolution's `reevaluation.graph_data_sha256` (section 8.1), where present, resolves by the rule just above: against the current `GRAPH_DATA` or an entry in `graph_data_history`, not against this last-decision rule.
+
+### 9.1 The policy bundle's byte encoding
+
+This subsection says what `bundle_data` is, so that a verifier can recompute the bytes from a set of modules and can read the modules out of a stored bundle (to find the format marker). It describes the format only. How a bundle is evaluated, what its policy modules and manifests mean, and how a decision is re-run from it are outside this document (section 13, "Not covered here"). A verifier that holds `bundle_data` can already hash it (section 9); it needs this encoding only to recompute the bytes or to read the modules.
+
+**The encoding.** A bundle is a set of named modules. A module has a name and a source, each a sequence of bytes: a name is UTF-8, and a source is the file's bytes (for policy and JSON modules, UTF-8 text). `bundle_data` is the concatenation, over the modules in ascending order of their names, of
+
+```
+lp(name) || lp(source)
+```
+
+with `lp` and `u32` as in section 1: `lp(x) = u32(len(x)) || x`, and `u32` is a 4-byte big-endian unsigned integer.
+
+* **Order.** Names are compared as byte strings, by the bytewise order of their UTF-8 encoding, a shorter name first when it is a prefix of a longer one. One set of modules therefore has one encoding and one hash, whatever order the files were read in.
+* **No count, separator, header or trailer.** The sequence ends where the bytes end. A decoder reads pairs until no bytes remain.
+* **Names are unique.** Two modules with one name make the bundle not in the encoding (below), so that a later module cannot silently replace an earlier one.
+* **Length limit.** A length is at most 4194304 (4 MiB). A decoder rejects a larger declared length before it reads or allocates anything.
+* **In the encoding.** A byte string is *in the encoding* only if it decodes completely and strictly: every length and field is whole (nothing is truncated), no bytes remain after the last complete pair, the names are unique, and every length is within the limit. Any other byte string is *uninterpreted*.
+* **The hash.** `bundle_hash = SHA256(bundle_data)`, and a record's `policy_bundle_sha256` is its lower-case hex. Nothing else is hashed: not the names alone, and not a separate manifest.
+
+The encoding does not interpret a module. For orientation, a bundle holds the policy modules (`*.rego`), the rule-set manifests (`ruleset.<id>.json`), the core parameters (`core-params.json`) and the format marker; each is hashed as it is.
+
+**The marker.** A bundle in the format of this document holds one module named `truc.bundle.json` whose source is exactly the 27 bytes
+
+```
+{"schema":"truc.bundle/v1"}
+```
+
+with no white space. *Informative:* a writer adds that module when its set of modules has none and keeps one that is already there, so decoding a stored bundle and encoding its modules again gives the same bytes and the same hash.
+
+**Classifying a stored bundle.** The stored bytes are classified in this order:
+
+| The stored bundle | Outcome |
+|---|---|
+| is **not in the encoding**: it is truncated (a length or a field runs past the end, or a name has no source); or it has trailing bytes (bytes after the last complete pair that do not form a complete pair); or two modules have one name; or a length is over 4194304 | **uninterpreted.** Its hash is checked as for any bytes (`SHA256(bundle_data)`), so the hash check of section 9 is unaffected and may pass. Nothing is read from it, and no decision may be re-run from it: a reader that re-runs decisions refuses, "bundle not in the encoding" |
+| is in the encoding and its `truc.bundle.json` source is exactly the 27 bytes above | the format of this document |
+| is in the encoding and its `truc.bundle.json` source is, read as standard JSON, an object with **exactly one member**, named `schema` once escapes are resolved (the comparison is case-sensitive), whose value is a **non-empty string other than `truc.bundle/v1`**, the whole source being valid UTF-8, with insignificant white space allowed (before, between and after the tokens, as in JSON) and nothing else after the object | **NOT VERIFIED**, "requires a newer reader": the bundle may be in a newer format. Not invalid, not valid, and never read as a bundle without the marker module |
+| is in the encoding and its `truc.bundle.json` source is anything else (not JSON, not an object, another or a repeated member, a name that is not `schema` after escapes such as `Schema`, a non-string or empty value, invalid UTF-8, a byte-order mark, anything but white space after the object, or `truc.bundle/v1` in any form but the exact 27 bytes) | an **error**: the marker cannot be read, so the file cannot be verified (it is never VALID) |
+| is in the encoding and holds no `truc.bundle.json` module | a bundle without the marker module; its hash is `SHA256(bundle_data)` and it is not a failure |
+
+A string escape that does not encode a valid Unicode scalar value (for example a lone surrogate such as `\ud800`) makes the marker invalid, an error.
+
+A reader decodes the marker with a JSON decoder that compares member names as exact strings: one that matches names without regard to case, or ignores other members, does not meet these rules.
+
+**Classify from the stored bytes (normative).** A verifier reads the marker from `bundle_data` exactly as the file stores it. It must not decode a stored bundle and encode it again before classifying: an encoder that adds the marker when it is absent would make a bundle without the marker module look as if it had one.
+
+The hash checks of section 9 do not depend on the marker: the hash is over the bytes whatever they hold. The marker rules add outcomes to section 11 and change no hash.
+
+The vector file gives two encodings of one synthetic pair of modules, with and without the marker module, with their bytes and hashes (section 12).
 
 ## 10. Integrity modes and witnesses
 
@@ -477,7 +528,7 @@ An error that stops the procedure (a section that will not decrypt, a missing re
 6. **Seal signature.** Check `signature` over `integrity_tree.root_hash` (section 5).
 7. **Chain.** Parse `AUDIT_CHAIN`. Check sequence, links and entry hashes (section 7), and the header's `audit_chain_head`. Check every entry's signature over `M_entry`. Report every failure, entry by entry.
 8. **Witness** (section 10), for a mode W file, or whenever a witness store is supplied: with a store supplied, always look at what it holds under this `artifact_id`, whatever mode the file now claims.
-9. **Policy bundles.** Every stored bundle's bytes must hash to its `bundle_hash` (section 9).
+9. **Policy bundles.** Every stored bundle's bytes must hash to its `bundle_hash` (section 9). For each stored bundle, decide whether it is in the encoding (section 9.1). A bundle that is not is uninterpreted: its hash is checked and nothing else is read from it. For a bundle that is, read the marker module `truc.bundle.json` from the stored bytes: a marker naming a schema this version does not recognise makes the file NOT VERIFIED ("requires a newer reader"), a marker that is not valid is an error, and a bundle without the marker module is read as one. Never classify a re-encoding.
 10. **Records.** For each entry, parse its inline decision (section 8); an entry that holds a reference instead of an inline record has no record to read, and fails this step. A record naming a schema this version does not recognise makes that entry NOT VERIFIED (section 8) and skips the rest of this step for it. For a decision record (`truc.decision/v1` or `/v2`): require its `policy_bundle_sha256` to resolve to a stored bundle (or be `policy-bundle-unavailable`); require its `graph_data_sha256` to resolve (section 9). For a resolution record (`truc.resolution/v1`, section 8.1): require the checks of section 8.1, and, where `reevaluation` is present, require its `policy_bundle_sha256` and `graph_data_sha256` to resolve (section 9). Then apply the last-decision rule (section 9): the last decision record's `graph_data_sha256` is non-empty and equals the hash of the current `GRAPH_DATA`.
 
 A verifier that stops at the first failure is conforming; one that reports every failure is more useful. The verdict is INVALID if any step failed, otherwise NOT VERIFIED if any outcome above was unresolved, otherwise VALID.
@@ -494,13 +545,14 @@ A verifier that stops at the first failure is conforming; one that reports every
 * `artifact.header_field_hashes`, `artifact.section_hashes`, `artifact.integrity_root_hex`, and `empty_artifact` (a file with no sections): section 6.
 * `chain`: the genesis head and three entries with their hashes and signature messages, the third using the reference form of a decision to test its hash (section 7); it is not in the artifact.
 * `graph_data`: a canonical `GraphData` encoding and its hash (section 9).
+* `policy_bundle_encoding`: two synthetic modules, `a.rego` and `b.rego`, given out of order, and the marker module; the bundle's bytes (section 9.1) with the marker module (99 bytes) and without it (48 bytes, the first 48 bytes of the other), each with its SHA-256.
 * `resolutions`: a chain, from the same genesis head, of a `cases_enabled` marker, an `ESCALATE` decision record and an `approve` resolution (section 8.1), with every entry-hash input written out, followed by a fourth entry whose record names an unrecognised schema (`truc.resolution/v2`) to test the rule of section 8: a structurally valid, correctly linked entry that a reader must report NOT VERIFIED because it does not recognise the schema. None of the four is in the artifact above.
 
 * `cases`: the outcome each of four files must get under section 11 and why. `valid` is the artifact above. `duplicate-section` is a second file (`file_base64`) with a repeated `GRAPH_DATA` section, **re-sealed and re-signed so that its tree, seal and chain are all consistent**: the duplicate is the only fault, and the expected outcome is INVALID. `unknown-field` is the artifact above with one undefined field (number 99) appended to the `Artifact` message: nothing the tree covers changes, every check passes, and the expected outcome is **NOT VERIFIED**. `altered-section` flips one byte of the `GRAPH_DATA` payload: INVALID, by the integrity tree. A mutation is given as an operation on the first file (`append_hex`, `flip_byte_offset`).
 
 Two checkers are included. Neither is part of the format.
 
-* [`test-vectors/check_vectors.py`](test-vectors/check_vectors.py) recomputes everything above that is a hash, a message or a key derivation, from the file bytes and the rules in this document, using only the Python standard library. It also classifies each case by structure (a repeated section type or a root mismatch is INVALID; an undefined field with a matching root is NOT VERIFIED) and compares that with `expected_outcome`, and classifies each `resolutions` entry's record by its `schema` field (section 8) against `expected_schema_outcome`. It exits non-zero on any difference.
+* [`test-vectors/check_vectors.py`](test-vectors/check_vectors.py) recomputes everything above that is a hash, a message or a key derivation (including both bundle encodings of section 9.1, rebuilt from the modules and their SHA-256), from the file bytes and the rules in this document, using only the Python standard library. It also classifies each case by structure (a repeated section type or a root mismatch is INVALID; an undefined field with a matching root is NOT VERIFIED) and compares that with `expected_outcome`, and classifies each `resolutions` entry's record by its `schema` field (section 8) against `expected_schema_outcome`. It exits non-zero on any difference.
 * [`test-vectors/check_crypto`](test-vectors/check_crypto) (Go 1.26 or later, standard library only) verifies the Ed25519 and ML-DSA-65 halves of the seal and entry signatures with the empty ML-DSA context, confirms that a changed message fails, unwraps the content key from the vector's shared secret and decrypts every section to the plaintext shown. Run it with `go run . ../record-format-v2.json` in that directory.
 
 The values were first produced by one implementation (the signatures and the key encapsulation by its post-quantum library); both checkers were written from this document, in other languages and with other libraries, and agree. Not checked by them, and to be tested by a verifier against the vector with its own library: the X-Wing decapsulation that produces the shared secret (the recipient's seed, public key and ciphertext are given, and the X-Wing draft has its own vectors), the signature on the `duplicate-section` file's seal (it is a valid seal over its own tree, made with the same key), and parsing the protobuf `Artifact` from `file_base64` with a real Protocol Buffers library (the Python checker reads it with a hand-written reader).
@@ -510,6 +562,8 @@ The values were first produced by one implementation (the signatures and the key
 **Versioning.** `format_version` names the layout of the whole file and of the integrity tree: a change to any hash input in sections 6 and 7 is a new `format_version`, and the layouts for a shipped version never change. The decision record's `schema` is versioned separately and may gain optional fields without a new schema. A future format version may replace the `lgt.io/truc/...` domain-separation constants with neutral ones; a verifier selects the constants by `format_version`, so files already written are unaffected.
 
 **2026-11-23.** Added the resolution record, `truc.resolution/v1` (section 8.1): a second decision-record schema, for a human decision on an escalation and for the markers and outcomes around it. Added the rule that an entry's decision record naming a schema a verifier does not recognise is NOT VERIFIED rather than INVALID (section 8), and narrowed the last-decision rule of section 9 to the last *decision* record, skipping any resolution. `format_version` stays 2: no hash input in sections 6 or 7 changed, and a resolution entry is an ordinary `AuditChainEntry`. A verifier built to the text before this date reads an unrecognised schema as invalid under the rule then in force, and so reports a resolution entry INVALID, not NOT VERIFIED. Resolution records are read strictly (section 8.1): an unknown, duplicate or case-differing key is invalid, and new fields take a new schema value.
+
+**2026-11-29.** Added the byte encoding of the policy bundle (section 9.1): `bundle_data` is the concatenation, in ascending order of module name, of `lp(name) || lp(source)`; the format marker module `truc.bundle.json`; and the rules for a bundle that is not in the encoding. Added a sentence to step 9 of section 11, and two vectors (section 12). `format_version` stays 2: no hash input in sections 6 or 7 changed, and `bundle_hash` is still `SHA256(bundle_data)`. The encoding was previously "not interpreted here". A bundle that does not decode strictly is uninterpreted: it is integrity-checked only, and nothing is read from it. A marker whose string escapes do not encode valid Unicode scalar values is invalid, an error.
 
 **Not covered here:**
 
