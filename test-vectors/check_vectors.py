@@ -141,6 +141,22 @@ eq("wrapped key length (12 + 32 + 16)", len(x(w["wrapped_content_key_hex"])), 60
 # ---- policy bundle hash ----
 eq("policy bundle sha256", H(x(A["policy_bundle_hex"])), x(A["policy_bundle_sha256_hex"]))
 
+# ---- policy bundle encoding (section 9.1), written from the rules in the document ----
+PB = V["policy_bundle_encoding"]
+def encode_bundle(mods):
+    # modules in ascending order of the bytes of their names; lp(name) || lp(source); nothing else
+    return b"".join(lp(n) + lp(s) for n, s in sorted(mods, key=lambda m: m[0]))
+_mods = [(m["name"].encode(), m["source_text"].encode()) for m in PB["modules"]]
+_marker = (PB["marker_module"]["name"].encode(), PB["marker_module"]["source_text"].encode())
+eq("bundle marker source is exactly 27 bytes", len(_marker[1]), 27)
+for _label, _key, _m in (("with marker", "with_marker", _mods + [_marker]), ("without marker", "without_marker", _mods)):
+    _enc = encode_bundle(_m)
+    eq("bundle encoding %s: bytes" % _label, _enc, x(PB[_key]["bundle_data_hex"]))
+    eq("bundle encoding %s: length" % _label, len(_enc), PB[_key]["length_bytes"])
+    eq("bundle encoding %s: sha256" % _label, H(_enc), x(PB[_key]["sha256_hex"]))
+eq("bundle without marker is the first 48 bytes of the one with it", x(PB["with_marker"]["bundle_data_hex"])[:48], x(PB["without_marker"]["bundle_data_hex"]))
+
+
 # ---- canonical GraphData encoding, written from the rules in the document ----
 def tag(f, w): return bytes([(f << 3) | w])
 def vi(n):
