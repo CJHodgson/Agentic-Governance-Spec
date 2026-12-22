@@ -58,18 +58,31 @@ assert sha(vec).hex() == "6707450811ca60cef6821f5d7a72d5a4c2a4d43ebde907f49ee088
 # is not covered by that test. It was checked by hand against the .proto in
 # RECORD_FORMAT.md section 9.
 
-# The format does not fix the order of nodes and relationships. This example writes
-# each list in ascending order of id (bytewise).
-GRAPH = graph(
-    [node("ARCH-9", ["Record"], {}),
-     node("C-0001", ["Record"], {"restricted": False, "status": "published", "transformations": "none"}),
-     node("DS-0001", ["Dataset"], {"collection_purpose": "maintain the public burial register", "published": True}),
-     node("SYS-REG", ["System"], {}),
-     node("SYS-SCAN", ["System"], {})],
-    [rel("E-1", "PART_OF", "C-0001", "DS-0001"),
-     rel("E-2", "HELD_IN", "DS-0001", "SYS-REG"),
-     rel("E-3", "HELD_IN", "ARCH-9", "SYS-SCAN"),
-     rel("E-4", "SAME_AS", "C-0001", "ARCH-9")])
+# The order of nodes and relationships is fixed by RECORD_FORMAT.md section 9: nodes by
+# kind (the first label): Dataset, System, Operation, then any other kind by kind name;
+# each group by node_id, bytewise on UTF-8 (operations by system_id, then operation_id);
+# then relationships by relationship_id. The lists are written out below in that order,
+# and the script checks that sorting them by the rule leaves them where they are.
+NODES = [  # (node_id, labels, properties)
+    ("DS-0001", ["Dataset"], {"collection_purpose": "maintain the public burial register", "published": True}),
+    ("SYS-REG", ["System"], {}),
+    ("SYS-SCAN", ["System"], {}),
+    ("ARCH-9", ["Record"], {}),
+    ("C-0001", ["Record"], {"restricted": False, "status": "published", "transformations": "none"}),
+]
+RELS = [  # (relationship_id, type, start_node_id, end_node_id)
+    ("E-1", "PART_OF", "C-0001", "DS-0001"),
+    ("E-2", "HELD_IN", "DS-0001", "SYS-REG"),
+    ("E-3", "HELD_IN", "ARCH-9", "SYS-SCAN"),
+    ("E-4", "SAME_AS", "C-0001", "ARCH-9"),
+]
+def _nkey(n):
+    kind = n[1][0]
+    group = {"Dataset": 0, "System": 1, "Operation": 2}.get(kind, 3)
+    return (group, kind.encode() if group == 3 else b"", n[0].encode())
+assert NODES == sorted(NODES, key=_nkey), "nodes are not in the order of section 9"
+assert RELS == sorted(RELS, key=lambda r: r[0].encode()), "relationships are not in the order of section 9"
+GRAPH = graph([node(i, l, p) for i, l, p in NODES], [rel(*r) for r in RELS])
 GRAPH_HASH = sha(GRAPH).hex()
 
 # --- policy bundle encoding (section 9.1) ---
@@ -129,6 +142,7 @@ add(4, nanos(d4["decided_at"]), jo(d4))
 
 if __name__ == "__main__":
     print("graph_data_sha256     ", GRAPH_HASH)
+    print("graph bytes (hex)     ", GRAPH.hex())
     print("policy_bundle_sha256  ", BUNDLE_HASH)
     print("action A sha256       ", d1["action_sha256"])
     print("action B sha256       ", d3["action_sha256"])
@@ -140,6 +154,7 @@ if __name__ == "__main__":
         print("\n--- bytes hashed ---")
         print("action A:", js(act_a).decode())
         print("action B:", js(act_b).decode())
+        print("graph data (hex):", GRAPH.hex())
         print("ruleset module:", RULESET.decode())
         for seq, p, h, inline in chain:
             print(f"entry {seq} inline record:", inline.decode())
