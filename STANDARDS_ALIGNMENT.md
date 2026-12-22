@@ -4,17 +4,17 @@ This specification is designed to complement and build upon emerging open standa
 
 ## Summary: layers against regulation and frameworks
 
-The five layers are defined in the [README](README.md). **Direct** means the layer supplies evidence for the item; **partial** means it supplies part of it, and the sections below say which part. This table is a reading aid, not legal advice and not a statement that using the specification makes an organisation conform to any of these.
+The five layers are defined in the [README](README.md). **Direct** means the layer supplies evidence for the item on its own; **partial** means it supplies part of it. In this version every mapping is partial and none is marked direct. For the NIST and ISO items the sections below say which part; for the EU AI Act the note in the cell does. This table is a reading aid, not legal advice and not a statement that using the specification makes an organisation conform to any of these.
 
 | Layer | EU AI Act | DUAA / ICO | NIST AI RMF 1.0 | ISO/IEC 42001:2023 |
 |---|---|---|---|---|
-| 1. Data substrate | Art. 10 data and data governance (partial: Art. 10 concerns the data used to build the system; the substrate concerns data the agent acts on) | Purpose limitation: original purpose documented through lineage | MAP 4, MEASURE 2.10 (partial) | Annex A.7 Data for AI systems; A.4 Resources (partial) |
-| 2. Decision context | Art. 12 record-keeping; Art. 13 transparency (partial) | Accountability; data subject rights | MAP 1, MEASURE 2.8 and 2.9, GOVERN 4 | Annex A.6 AI system life cycle; A.8 Information for interested parties (partial) |
-| 3. Validator mesh | Art. 14 human oversight; Art. 9 risk management (partial) | Compatible reuse assessment; legitimate interests balancing | GOVERN 1, MAP 3.5, MANAGE 1 and 2.4 | Clause 6 Planning and 8 Operation; Annex A.9 Use of AI systems (partial) |
-| 4. System contract registry | Art. 9 risk management; Art. 15 robustness (partial) | Recognised legitimate interest: pre-classified system types | MAP 4, MANAGE 3, MEASURE 2.7 (partial) | Annex A.10 Third-party and customer relationships; A.4 Resources (partial) |
-| 5. Audit integrity | Art. 12 record-keeping; Art. 73 incident reporting (partial) | Accountability; data subject rights | MEASURE 3, MANAGE 4, GOVERN 1.5 | Clause 9 Performance evaluation; Annex A.6.2.8 recording of event logs; A.8.4 communication of incidents (partial) |
+| 1. Data substrate | Art. 10 data and data governance (partial: Art. 10 concerns the data used to build the system; the substrate concerns data the agent acts on) | No separate entry in the README mapping | MAP 4.1, MEASURE 2.10 (partial) | Clause 8; annex topics: data for AI systems, resources (partial) |
+| 2. Decision context | Art. 12 record-keeping (partial); Art. 13 transparency (partial) | Purpose limitation; accountability | MAP 1.1, MEASURE 2.8 and 2.9, GOVERN 4.2 (partial) | Clauses 8 and 9; annex topics: technical documentation, information for users (partial) |
+| 3. Validator mesh | Art. 14 human oversight (partial); Art. 9 risk management (partial) | Compatible reuse assessment; legitimate interests balancing | GOVERN 1.3, MAP 3.5, MANAGE 1.3 and 2.4 (partial) | Clauses 6 and 8; annex topics: responsible use and intended use, operation and monitoring (partial) |
+| 4. System contract registry | Art. 9 risk management (partial); Art. 15 accuracy, robustness and cybersecurity (partial) | Recognised legitimate interest: pre-classified system types | MANAGE 3, MAP 4.1, MEASURE 2.7 (partial) | Clauses 6 and 8; annex topics: third-party and customer relationships, tooling and system resources (partial) |
+| 5. Audit integrity | Art. 12 record-keeping (partial); Art. 73 serious incident reporting (partial) | Accountability; data subject rights | MEASURE 3, MANAGE 4.1 and 4.3, GOVERN 1.5 (partial) | Clauses 7, 9 and 10; annex topics: recording of event logs, communication of incidents (partial) |
 
-Article numbers are those of Regulation (EU) 2024/1689. The DUAA / ICO column repeats the specification's own mapping in the README and has not been extended here.
+Article numbers are those of Regulation (EU) 2024/1689. The DUAA / ICO column is the specification's own mapping in the README, repeated exactly and not extended here; it has no strength labels because the README gives none. ISO/IEC 42001 clauses are cited by number; its Annex A is cited by topic only. Annex A numbering is not cited here; consult the standard.
 
 ---
 
@@ -133,25 +133,25 @@ The AI RMF describes how an organisation manages AI risk. This specification des
 |---|---|---|---|
 | 1. Data substrate | **Map 4** (risks and benefits mapped for all components, including third-party data); **Measure 2** | MAP 4.1 (legal risks from third-party data); MEASURE 2.10 (privacy risk examined and documented) | Partial: lineage and collection purpose support the privacy and data-origin work; the specification does not assess privacy risk as such |
 | 2. Decision context | **Map 1** (context established); **Measure 2**; **Govern 4** | MAP 1.1 (intended purpose and legal norms recorded); MEASURE 2.8 (transparency and accountability risks documented); MEASURE 2.9 (outputs interpreted in context); GOVERN 4.2 (risks and impacts documented and communicated) | Partial: records the context and rationale of each decision; does not evaluate the model |
-| 3. Validator mesh | **Govern 1**; **Map 3**; **Manage 1**, **Manage 2** | GOVERN 1.3 (effort set by risk tolerance); MAP 3.5 (human oversight processes defined and documented); MANAGE 1.3 (responses to high-priority risks planned); MANAGE 2.4 (mechanisms to pause, bypass or shut down); the circuit breaker interface is the closest match to the last | Direct for MAP 3.5 and MANAGE 2.4; partial for the others |
-| 4. System contract registry | **Manage 3** (third-party risks managed); **Map 4**; **Measure 2** | MEASURE 2.7 (security and resilience); MAP 4.1 | Partial: records what each connected system guarantees; does not test security or resilience |
-| 5. Audit integrity | **Measure 3** (risks tracked over time); **Manage 4** (response, recovery, communication); **Govern 1** | MANAGE 4.1 (post-deployment monitoring, including incident response); MANAGE 4.3 (incidents recorded and communicated); GOVERN 1.5 (monitoring and review planned) | Partial: supplies a verifiable record that monitoring and incident work can use; the monitoring itself is outside scope |
+| 3. Validator mesh | **Govern 1**; **Map 3**; **Manage 1**, **Manage 2** | GOVERN 1.3 (effort set by risk tolerance); MAP 3.5 (processes for human oversight defined, assessed and documented); MANAGE 1.3 (responses to high-priority risks planned); MANAGE 2.4 (mechanisms to supersede, disengage, or deactivate AI systems); the circuit breaker interface is the closest match to the last | Partial for all. The gate, the escalation path and the circuit breaker are technical mechanisms. The oversight processes, the assigned responsibilities and the decision to supersede, disengage or deactivate a system belong to the organisation |
+| 4. System contract registry | **Manage 3** (third-party risks managed); **Map 4**; **Measure 2** | MANAGE 3; MAP 4.1; MEASURE 2.7 (security and resilience evaluated and documented) | Partial: records what each connected system guarantees; does not test security or resilience |
+| 5. Audit integrity | **Measure 3** (risks tracked over time); **Manage 4** (response, recovery, communication); **Govern 1** | MEASURE 3; MANAGE 4.1 (post-deployment monitoring, including incident response); MANAGE 4.3 (incidents recorded and communicated); GOVERN 1.5 (monitoring and review planned) | Partial: supplies a verifiable record that monitoring and incident work can use; the monitoring itself is outside scope |
 
 **Generative AI Profile:**
 
-AI 600-1 names risks that are new to, or made worse by, generative AI. Agents built on generative models meet several of them. The specification is relevant to these:
+AI 600-1 names risks that are unique to, or made worse by, generative AI. Agents built on generative models meet several of them. The specification is relevant to these, in part only:
 
-- *Data Privacy*: the purpose compatibility gate (Layer 3) and lineage (Layer 1) limit reuse of personal data by an agent.
-- *Human-AI Configuration*: the escalation path and the human resolution record (RECORD_FORMAT.md section 8.1) give a defined place for a person's decision.
-- *Information Security*: the registry and the signed record support, but do not replace, security controls on the agent.
-- *Value Chain and Component Integration*: Layers 1 and 4 record the origin of data and the properties of connected systems.
-- *Confabulation* and *Information Integrity*: the specification does not detect false model output. It limits what an action based on that output may do, by requiring evidence in proportion to reversibility.
+- *Data Privacy* (partial): the purpose compatibility gate (Layer 3) and lineage (Layer 1) limit reuse of personal data that an agent acts on. The Profile also covers leakage and de-anonymisation, which the specification does not address.
+- *Human-AI Configuration* (partial): the escalation path and the human resolution record (RECORD_FORMAT.md section 8.1) give a defined place for a person's decision. It does not address over-reliance.
+- *Information Security* (partial): the tamper-evident record helps detect, after the fact, that logged decisions were altered. It does not prevent or detect attacks on the agent.
+- *Value Chain and Component Integration* (partial): the Profile concerns upstream third-party components and data of the model. Layers 1 and 4 cover data the agent acts on and the properties of connected systems, not the model's own supply chain.
+- *Confabulation* and *Information Integrity*: the specification does not detect false model output. It is intended to limit what an action based on that output may do; the evidence required for each reversibility class is left to the deploying organisation's policy.
 
-The Profile's other risks (for example environmental impact, harmful bias, intellectual property) are not addressed.
+The Profile's other risks (for example Environmental Impacts, Harmful Bias or Homogenization, and Intellectual Property) are not addressed.
 
 **What the AI RMF covers that this specification does not:**
 
-Stakeholder engagement and workforce matters (Govern 2, 3 and 5), measurement of fairness, bias and model performance (most of Measure 1 and 2), and impact characterisation for society (Map 5). These belong to the deploying organisation.
+Accountability structures, workforce and external engagement (Govern 2, 3, 5 and 6), task definition (Map 2), model measurement (most of Measure 1, 2 and 4) and impact characterisation (Map 5). These belong to the deploying organisation.
 
 ---
 
@@ -159,19 +159,19 @@ Stakeholder engagement and workforce matters (Govern 2, 3 and 5), measurement of
 
 **Standard:** ISO/IEC 42001:2023, *Information technology — Artificial intelligence — Management system*. Published by ISO and IEC. Page: https://www.iso.org/standard/81230.html
 
-**Status:** Certifiable management system standard. It is sold by ISO and IEC and its text is not reproduced here, so this section cites clause and Annex A headings by number and title only and quotes none of the text. Anyone relying on it should read the standard.
+**Status:** Certifiable management system standard. It is sold by ISO and IEC and its text is not reproduced here. This section is at topic level until it has been checked against a copy of the standard: it cites clauses 4 to 10 by number and title, and names Annex A topics without control numbers or headings. It quotes none of the text. Annex A numbering is not cited here; consult the standard. Anyone relying on it should read the standard.
 
 **Relationship to this specification:**
 
 ISO/IEC 42001 sets requirements for an organisation's management system: policy, roles, risk and impact assessment, life cycle controls, monitoring and improvement. This specification is a technical component, not a management system. Using it does not make an organisation conform to 42001, and conformity is assessed on the organisation, not on a component. The specification can supply records and controls that an auditor of such a system would expect to find.
 
-| Layer | Clause (title) | Annex A objective and controls | Evidence the specification supplies | Strength |
+| Layer | Clause (title) | Annex A topics | Evidence the specification supplies | Strength |
 |---|---|---|---|---|
-| 1. Data substrate | 8 Operation | A.7 Data for AI systems (A.7.3 acquisition, A.7.5 provenance); A.4.3 data resources | Lineage per data item: origin, collection purpose, transformations, status | Partial: A.7 is aimed at data used to develop the system, and the substrate covers data the agent acts on |
-| 2. Decision context | 8 Operation; 9 Performance evaluation | A.6.2.7 technical documentation; A.8.2 system documentation and information for users | Per-decision claims with sources, conditions and exceptions; rationale available for inspection | Partial |
-| 3. Validator mesh | 6 Planning; 8 Operation | A.9 Use of AI systems (A.9.2 processes, A.9.4 intended use); A.6.2.6 operation and monitoring | A pre-execution gate tied to the intended purpose; recorded verdicts, reasons and escalations; the human resolution record | Partial: the gate is one control within the use and monitoring controls |
-| 4. System contract registry | 6 Planning; 8 Operation | A.10 Third-party and customer relationships; A.4.4 tooling resources; A.4.5 system and computing resources | Machine-readable record of each connected system's behaviour and rollback | Partial: a technical register, not supplier management |
-| 5. Audit integrity | 7 Support; 9 Performance evaluation; 10 Improvement | A.6.2.8 recording of event logs; A.8.4 communication of incidents | A signed, hash-linked record that can be verified without the system that wrote it (RECORD_FORMAT.md, section 11) | Direct for event logs; partial for incidents |
+| 1. Data substrate | 8 Operation | Data for AI systems (data acquisition and provenance); resources (data resources) | Lineage per data item: origin, collection purpose, transformations, status | Partial: the data topic is aimed at data used to develop the system, and the substrate covers data the agent acts on |
+| 2. Decision context | 8 Operation; 9 Performance evaluation | Technical documentation; information for users | Per-decision claims with sources, conditions and exceptions; rationale available for inspection | Partial |
+| 3. Validator mesh | 6 Planning; 8 Operation | Responsible use and intended use of AI systems; operation and monitoring | A pre-execution gate tied to the intended purpose; recorded verdicts, reasons and escalations; the human resolution record | Partial: the gate is one control within the use and monitoring topics |
+| 4. System contract registry | 6 Planning; 8 Operation | Third-party and customer relationships; tooling and system resources | Machine-readable record of each connected system's behaviour and rollback | Partial: a technical register, not supplier management |
+| 5. Audit integrity | 7 Support; 9 Performance evaluation; 10 Improvement | Recording of event logs; communication of incidents | A signed, hash-linked record that can be verified without the system that wrote it (RECORD_FORMAT.md, section 11) | Partial: supplies the record that logging and incident work can use; the logging policy and incident communication belong to the organisation |
 
 **Where an auditor would look, and what the specification gives them:**
 
@@ -182,4 +182,4 @@ ISO/IEC 42001 sets requirements for an organisation's management system: policy,
 
 **What 42001 requires that this specification does not supply:**
 
-AI policy, roles and resources, the AI impact assessment process, internal audit, management review, corrective action and continual improvement (clauses 4, 5, 9 and 10 and the matching Annex A objectives A.2, A.3 and A.5). These are organisational and remain with the deploying organisation.
+AI policy, internal organisation, impact assessment, internal audit, management review, corrective action and continual improvement. In clause terms: the context of the organisation and leadership (clauses 4 and 5), the internal audit and management review parts of clause 9, and the corrective action and continual improvement parts of clause 10, with the matching Annex A topics. These are organisational and remain with the deploying organisation.

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The [worked example](https://github.com/CJHodgson/Agentic-Governance-Spec/blob/main/WORKED_EXAMPLE.md) may answer your question. Please do not include personal data in an issue; use synthetic identifiers.
+        The [worked example](https://github.com/CJHodgson/Agentic-Governance-Spec/blob/HEAD/WORKED_EXAMPLE.md) may answer your question. Please do not include personal data in an issue; use synthetic identifiers.
   - type: input
     id: location
     attributes:
