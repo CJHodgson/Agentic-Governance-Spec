@@ -180,6 +180,57 @@ eq("graph data canonical encoding", g, x(V["graph_data"]["deterministic_encoding
 eq("graph data sha256", H(g), x(V["graph_data"]["sha256_hex"]))
 
 
+# ---- order of nodes and relationships (document section 9) ----
+def pmap(f, props):
+    return b"".join(ld(f, ld(1, k.encode()) + ld(2, prop(props[k]))) for k in sorted(props, key=lambda s: s.encode()))
+def jnode(n): return ld(1, n["node_id"].encode()) + b"".join(ld(2, l.encode()) for l in n["labels"]) + pmap(3, n["properties"])
+def jrel(r):
+    b = b"".join(ld(f, r[k].encode()) for f, k in ((1, "relationship_id"), (2, "type"), (3, "start_node_id"), (4, "end_node_id")) if r[k])
+    return b + pmap(5, r["properties"])
+def graph_bytes(nodes, rels):
+    return b"".join(ld(1, jnode(n)) for n in nodes) + b"".join(ld(2, jrel(r)) for r in rels)
+
+# The defined order, written from the rules: kind is the first label; Dataset, System, Operation,
+# then any other kind by kind name; each group by node_id (bytewise on UTF-8), except Operation,
+# which goes by the string properties system_id then operation_id, then node_id; then
+# relationships by relationship_id.
+def nkey(n):
+    kind = n["labels"][0] if n["labels"] else ""
+    sp = lambda k: n["properties"].get(k, "") if isinstance(n["properties"].get(k, ""), str) else ""
+    nid = n["node_id"].encode()
+    if kind == "Dataset": return (0, (), nid)
+    if kind == "System": return (1, (), nid)
+    if kind == "Operation": return (2, (sp("system_id").encode(), sp("operation_id").encode()), nid)
+    return (3, (kind.encode(),), nid)
+def defined_order(nodes, rels):
+    return (sorted(nodes, key=nkey), sorted(rels, key=lambda r: r["relationship_id"].encode()))
+
+GO = V["graph_data_ordered"]
+N0, R0 = GO["nodes"], GO["relationships"]
+kinds = [(n["labels"] or [""])[0] for n in N0]
+eq("ordered graph has several nodes of each kind", all(kinds.count(k) >= 2 for k in ("Dataset", "System", "Operation")) and len(R0) >= 2, True)
+eq("ordered graph lists its nodes and relationships in the defined order", defined_order(N0, R0), (N0, R0))
+gb = graph_bytes(N0, R0)
+eq("ordered graph canonical encoding", gb, x(GO["deterministic_encoding_hex"]))
+eq("ordered graph sha256", H(gb), x(GO["sha256_hex"]))
+# The system pair "a" / "a-b": ordered by system id, "a" comes first; by composed node id it would not.
+ops = [n["node_id"] for n in N0 if n["labels"][0] == "Operation"]
+eq("operation a/x is before a-b/x (by system id)", ops.index("operation:a/x") < ops.index("operation:a-b/x"), True)
+eq("by composed node id the order would be reversed", sorted(ops, key=lambda s: s.encode()).index("operation:a-b/x") < sorted(ops, key=lambda s: s.encode()).index("operation:a/x"), True)
+# Reordered encodings: each gives a different hash from the defined order, and its recorded hash is right.
+wrong = [
+    (N0[:6] + sorted(N0[6:10], key=lambda n: n["node_id"].encode()) + N0[10:], R0),
+    (N0, sorted(R0, key=lambda r: int(r["relationship_id"].split("-")[1]))),
+    (sorted(N0, key=lambda n: n["node_id"].encode()), R0),
+]
+eq("three reordered encodings are given", len(GO["reordered"]), len(wrong))
+for i, ((wn, wr), rec) in enumerate(zip(wrong, GO["reordered"])):
+    wb = graph_bytes(wn, wr)
+    eq("reordered encoding %d: bytes" % (i + 1), wb, x(rec["deterministic_encoding_hex"]))
+    eq("reordered encoding %d: sha256" % (i + 1), H(wb), x(rec["sha256_hex"]))
+    eq("reordered encoding %d: hash differs from the defined order" % (i + 1), H(wb) != H(gb), True)
+
+
 # ---- outcome cases (document section 11): structure-level classification ----
 def classify(raw):
     """What the structure alone decides: INVALID (tree mismatch or a repeated section type),
