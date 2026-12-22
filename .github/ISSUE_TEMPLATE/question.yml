@@ -1,0 +1,28 @@
+name: Question about the specification
+description: Ask what something means, or how the layers fit together.
+title: "Question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [worked example](https://github.com/CJHodgson/Agentic-Governance-Spec/blob/HEAD/WORKED_EXAMPLE.md) may answer your question. Please do not include personal data in an issue; use synthetic identifiers.
+  - type: input
+    id: location
+    attributes:
+      label: Where in the specification?
+      description: File and section, for example README.md "Layer 3" or RECORD_FORMAT.md section 8.1.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you have already read or tried
+    validations:
+      required: false

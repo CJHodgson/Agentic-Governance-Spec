@@ -1,0 +1,52 @@
+name: Proposed change
+description: Propose a change to the specification text or interfaces.
+title: "Proposal: "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For substantive additions, open an issue before writing a pull request so the change can be discussed first. Please do not include personal data; use synthetic identifiers.
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Layer affected
+      options:
+        - Layer 1 (data substrate)
+        - Layer 2 (decision context)
+        - Layer 3 (validator mesh)
+        - Layer 4 (system contract registry)
+        - Layer 5 (audit integrity)
+        - RECORD_FORMAT.md
+        - More than one layer
+        - Not specific to a layer
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is unclear, missing or wrong today? Cite the section.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The proposed change
+      description: Wording or an interface sketch, as specific as you can make it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or experience
+      description: Implementation experience, a test case, or a reference. Untested ideas are welcome but are weighed accordingly.
+    validations:
+      required: false
+  - type: checkboxes
+    id: neutral
+    attributes:
+      label: Vendor neutrality
+      options:
+        - label: The change does not depend on any single product, vendor or platform.
+          required: true

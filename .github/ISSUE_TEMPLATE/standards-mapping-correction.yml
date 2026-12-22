@@ -1,0 +1,51 @@
+name: Standards mapping correction
+description: Report an error or gap in STANDARDS_ALIGNMENT.md or a compliance mapping in the README.
+title: "Mapping: "
+labels: ["standards-alignment"]
+body:
+  - type: dropdown
+    id: standard
+    attributes:
+      label: Standard or regulation
+      options:
+        - EU AI Act
+        - DUAA / UK GDPR / ICO guidance
+        - NIST AI RMF
+        - ISO/IEC 42001
+        - W3C, MCP, A2A or other protocol
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where in this repository?
+      description: File and the row or paragraph.
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What the mapping currently says
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Primary source
+      description: Document, version, and clause, article or subcategory, with a URL where public. For a standard that is sold, cite the number and heading only; do not paste its text.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Your context (optional)
+      description: For example legal practitioner, auditor, implementer. It helps reviewers weigh the input.
+    validations:
+      required: false
