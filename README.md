@@ -23,6 +23,8 @@ When an agent is about to take an action — write a record, send a communicatio
 
 **Relationship to other frameworks.** Microsoft's Agent Governance Toolkit (2026) addresses runtime security — policy enforcement, zero-trust identity, OWASP Agentic Top 10 risks. That toolkit and this specification are complementary: Microsoft's toolkit asks "is this action permitted under our security policies?" This specification asks "is this action lawful under UK and EU data regulation, and can we prove it?" An enterprise deploying agents in regulated UK or EU environments needs both. Critically, Microsoft's toolkit does not address the sovereignty requirements that UK and EU regulated enterprise procurement now demands — see the sovereignty constraint below.
 
+*New to the specification? [WORKED_EXAMPLE.md](WORKED_EXAMPLE.md) takes one invented agent action through all five layers, with a second variant that is escalated to a person, and three exercises. [STANDARDS_ALIGNMENT.md](STANDARDS_ALIGNMENT.md) opens with a table of the layers against the EU AI Act, the DUAA and ICO guidance, the NIST AI RMF and ISO/IEC 42001.*
+
 *If you want the full technical architecture, compliance mappings, and open problems, continue reading. If you want to contribute or evaluate this for implementation, see CONTRIBUTING.md.*
 
 ---

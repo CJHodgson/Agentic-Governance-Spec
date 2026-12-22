@@ -39,6 +39,19 @@ To keep the specification focused and practically useful, we ask contributors to
 
 ---
 
+## Start here
+
+- New to the specification? Read the [worked example](WORKED_EXAMPLE.md) first. It takes one invented action through all five layers and ends with three exercises.
+- Issues use templates (choose one when you open an issue; they live in [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE)):
+  - **Question about the specification**
+  - **Proposed change**
+  - **Standards mapping correction** (for [STANDARDS_ALIGNMENT.md](STANDARDS_ALIGNMENT.md) and the README mappings)
+  - **Open problem** (for [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md))
+- Issues labelled `good first issue` are small and self-contained.
+- Use synthetic identifiers in anything you post. Do not include personal data.
+
+---
+
 ## How to contribute
 
 **For small corrections** (typos, broken links, factual errors in compliance mappings):

@@ -1,0 +1,37 @@
+name: Open problem
+description: Share work, findings or a question on one of the problems in OPEN_PROBLEMS.md, or propose a new one.
+title: "Open problem: "
+labels: ["open-problem"]
+body:
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Which problem?
+      options:
+        - 1 - Reliance without reconstruction
+        - 2 - Temporal validity of lawful commitments
+        - 3 - Governance of emergent multi-agent purpose
+        - A new problem not listed
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Your contribution
+      description: A finding, an approach, a counter-example, a formal model, or a question. Say what you did and what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: A concrete case
+      description: A synthetic scenario that shows the problem or your approach. No personal data.
+    validations:
+      required: false
+  - type: textarea
+    id: needed
+    attributes:
+      label: What would settle it
+      description: What evidence, test or guidance would show the approach works or fails?
+    validations:
+      required: false
