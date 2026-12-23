@@ -125,4 +125,4 @@ If you are working on any of these, please open an Issue to coordinate and avoid
 
 ---
 
-*Maintained by CJ Hodgson | chris@lgt.io*
+*Maintained by @cjhodgson | OpenSpec@lgt.io*
