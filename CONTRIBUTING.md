@@ -64,7 +64,7 @@ Open a GitHub Issue first, describing what you want to contribute and why. This 
 Open a GitHub Issue labelled `legal-review`. Describe your professional context (legal practitioner, compliance officer, academic, etc.) so contributors can assess the basis for your input. Anonymous legal contributions are welcome but should be clearly marked as such.
 
 **For research contributions:**
-If you are contributing findings from academic or applied research, please include a reference to the underlying work. Lorenzo Moriondo's research at tuned.org.uk on embeddings and generative retrieval is an example of the kind of research contribution that strengthens the evidence infrastructure layer.
+If you are contributing findings from academic or applied research, please include a reference to the underlying work. Research on embeddings and generative retrieval is an example of the kind of research contribution that strengthens the evidence infrastructure layer.
 
 ---
 
