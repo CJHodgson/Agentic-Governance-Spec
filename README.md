@@ -118,8 +118,6 @@ The complete governance architecture for agentic systems comprises five componen
 - Purpose compatibility log: record of purpose compatibility assessments and their conclusions
 - Audit export API: tamper-evident export of decision traces for regulatory inspection
 
-**Prior art:** Ajit Jaokar's Enterprise Context Graph framework (Oxford, March 2026) provides the theoretical foundation for this layer.
-
 ---
 
 ### Layer 3 — Governance primitive (validator mesh)
@@ -141,7 +139,7 @@ The complete governance architecture for agentic systems comprises five componen
 - Authorisation decision: `ALLOW` / `ESCALATE` / `REFUSE` (the verdict words of the record, RECORD_FORMAT.md section 8; informally proceed / escalate / block), with reasoning recorded to the decision context layer
 - Circuit breaker: emergency halt mechanism for correlated anomalies across multiple agents
 
-**Prior art:** Validator-gated execution primitives published in 2026 provide the conceptual foundation. Policy engines native to a single cloud platform provide a partial implementation for environments built wholly on that platform.
+**Prior art:** practitioner insight on validator-gated execution and evidence trust over agent trust (2026), and practitioner work on proof-gated execution architecture and hardware-level governance primitives. Policy engines native to a single cloud platform provide a partial implementation for environments built wholly on that platform.
 
 ---
 
@@ -259,21 +257,9 @@ See CONTRIBUTING.md for guidance.
 
 ---
 
-## Intellectual foundations
+## How this specification came about
 
-This specification draws on the following published work and practitioner insight:
-
-- Ajit Jaokar, *Enterprise Context Graphs: Data and Decision as the Foundation for Institutional AI Agents*, Oxford University, March 2026 — foundational framework for the decision context layer
-- Practitioner insight on validator-gated execution and evidence trust over agent trust, 2026
-- Practitioner work on proof-gated execution architecture and hardware-level governance primitives
-- A contributing practitioner — the two-primitive framework for formation and reliance (human-resolution event and reliance-ready unit), the reconstruction tax concept, the reliance boundary, the transferable explanation versus transferable act distinction, and the antecedent authority test. These formulations materially advanced the specification's treatment of cross-domain governance and are incorporated with that contributor's permission.
-- Research on embeddings, vector retrieval and evidence infrastructure
-- ICO guidance on DUAA purpose limitation and legitimate interests, April 2026
-- A public announcement of a frontier-model capability threshold, April 2026 — industry validation of the capability threshold and governance urgency
-- Public announcements of enterprise data-platform consolidation, March 2026 — enterprise data substrate for real-time agent governance
-- Technology review contributions to TECHNOLOGY_REVIEW.md — practitioner assessments of candidate substrates against the specification
-
-The coordination problem this specification addresses is documented in detail in a four-part series by CJ Hodgson on LinkedIn (April 2026). The cross-tier interaction problem as a regulatory instantiation of the reliance boundary, the decision context graph as superposition of relevant context collapsed to a confidence-weighted decision at the moment of action, and the shared reality framing of antecedent authority exhaustion were formulated by CJ Hodgson, April 2026.
+The specification was developed by LGT.io from a practical problem: the unintended consequences, and the liability organisations take on, when AI agents act on their behalf across platforms in the UK and EU. Its starting points, scoring an action's reversibility before it executes, a registry of each system's contracts, and a governance layer that sits between vendors' platforms, were published in March 2026. It draws on discussion with practitioners and on public work in the field; contributions are recorded in OPEN_PROBLEMS.md.
 
 ---
 

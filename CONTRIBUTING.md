@@ -105,7 +105,7 @@ Contributions to this repository are subject to the following basic expectations
 
 ## Attribution
 
-Contributors whose work is incorporated into the specification will be credited in the relevant section and in the specification's intellectual foundations. Significant contributors may be invited to be named as co-authors of specific sections.
+Contributions are recorded in the repository's history and, where a contribution shapes an open problem, in OPEN_PROBLEMS.md. Significant contributors may be invited to be named as co-authors of specific sections.
 
 We follow the Apache 2.0 licence for all contributions. By submitting a Pull Request, you confirm that you have the right to contribute the content and that you agree to it being distributed under Apache 2.0.
 
