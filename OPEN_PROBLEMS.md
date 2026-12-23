@@ -7,7 +7,7 @@ These are named as open problems rather than deferred features. They are structu
 ---
 
 ## Open problem 1 — reliance without reconstruction 
-Previously titled “The transferable lawful commitment artifact”.
+This item was earlier framed as the problem of a lawful commitment artifact that another domain can rely on.
 **Formulation:** How can a receiving institution verify a governed decision and act on it, without rebuilding it? Candidate approach: signed records with recipient-addressed encryption.
 
 **The concrete case:** A clinically valid decision is made. It must then move through dispensing, funding approval, and audit review. What exactly reaches the next domain that it can rely on directly, without reopening the prior act? In the current specification, the answer is a decision trace in the audit log — which the next domain must still interpret against its own governance context. That is reconstruction, not reliance.
@@ -95,7 +95,7 @@ The Digital Omnibus on AI (Regulation (EU) 2026/1744) has created a specific and
 
 Agents do not respect regulatory tiers. A Tier 1 governed system will receive actions from Tier 2 ungoverned systems. Those actions arrive without a certifiable formation event, without a reliance-ready output, without a dependable unit. The Tier 1 system sits at exactly the reliance boundary described above — but the ungoverned domain on the other side is not a failure of design. It is a feature of the regulatory framework.
 
-The reconstruction tax therefore falls structurally on compliant organisations. Every incoming action from a Tier 2 system must be treated as unverified at the point of receipt — assessed for purpose compatibility, assigned a confidence threshold based on reversibility, and either accepted, escalated, or blocked. This is not a v1.0 capability. It is a Day 1 requirement for any Tier 1 enterprise operating in a mixed environment — which is every enterprise, because systems placed on the market before the application date need not be brought into compliance until they are significantly changed (or, for public authorities, by 2 August 2030), so mixed environments will persist.
+The reconstruction tax therefore falls structurally on compliant organisations. Every incoming action from a Tier 2 system must be treated as unverified at the point of receipt — assessed for purpose compatibility, assigned a confidence threshold based on reversibility, and either allowed, escalated or refused. This is not a v1.0 capability. It is a Day 1 requirement for any Tier 1 enterprise operating in a mixed environment — which is every enterprise, because systems placed on the market before the application date need not be brought into compliance until they are significantly changed (or, for public authorities, by 2 August 2030), so mixed environments will persist.
 
 The governance layer's purpose compatibility gate (Layer 3) and system contract registry (Layer 4) are the defensive perimeter at this reliance boundary. Their design must account for the reality that a significant proportion of incoming actions will originate from systems that were never required to produce dependable units — not because of technical failure, but because the regulatory framework made that a viable strategy.
 
