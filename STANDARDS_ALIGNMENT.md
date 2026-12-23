@@ -55,7 +55,7 @@ This specification is intended to serve as a UK and EU regulatory compliance imp
 ## Model Context Protocol (MCP)
 
 **Governance:** Linux Foundation Agentic AI Foundation (from December 2025)
-**Status:** Widely adopted — supported by Anthropic, AWS, Microsoft, Google, and others
+**Status:** Widely adopted — supported by several major AI developers and cloud providers
 
 MCP defines a standardised connector layer for AI agents to access external tools, data sources, and APIs. It is the current de facto standard for agent-to-tool connections and is directly relevant to this specification's Layer 4 (system contract registry).
 
@@ -67,7 +67,7 @@ MCP server definitions encode information about what a tool does and how to call
 
 ## Agent2Agent (A2A) protocol
 
-**Origin:** Google (2025), now under broader industry adoption
+**Origin:** Published by a single company (2025), now under broader industry adoption
 **Status:** Maturing — agent card specifications and discovery mechanisms in active development
 
 A2A defines how agents discover each other's capabilities and coordinate tasks. It complements MCP (agent-to-tool) by addressing agent-to-agent communication.
@@ -83,7 +83,7 @@ A2A agent cards describe what an agent can do. The validator mesh (Layer 3) need
 **URL:** https://www.w3.org/TR/did-core/
 **Status:** W3C Recommendation (stable)
 
-DIDs provide the cryptographic identity primitive that makes tamper-evident audit trails independently verifiable. Rather than relying on a centralised identity system that an organisation controls and could retrospectively modify, DID-based audit entries are verifiable by any party with access to the DID document — satisfying the EU AI Act's requirement for audit trails that cannot be retrospectively altered.
+DIDs provide the cryptographic identity primitive that makes tamper-evident audit trails independently verifiable. Rather than relying on a centralised identity system that an organisation controls and could retrospectively modify, DID-based audit entries are verifiable by any party with access to the DID document — which supports the logging that Article 12 of the EU AI Act requires. Article 12 requires that high-risk AI systems technically allow for the automatic recording of events (logs) over the lifetime of the system; it does not itself require that logs be immutable.
 
 This specification recommends DID-based agent identity for all production implementations of Layer 5.
 
@@ -105,8 +105,8 @@ The ICO's April 2026 guidance on recognised legitimate interest and purpose limi
 
 ## EU AI Act
 
-**Enforcement:** December 2027 (high-risk AI systems) — updated from August 2026 under the Digital Omnibus package agreed March 2026. AI embedded in medical devices: August 2028.
-**Reference:** https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
+**Application dates:** 2 December 2027 for high-risk AI systems listed in Annex III (originally 2 August 2026); 2 August 2028 for high-risk AI systems that are safety components of, or are themselves, products under the Union harmonisation legislation in Annex I, such as medical devices (originally 2 August 2027). These dates were changed by Regulation (EU) 2026/1744 (the Digital Omnibus on AI), published in the Official Journal on 24 July 2026 and in force from 27 July 2026. A provisional political agreement had been reached on 6 May 2026.
+**References:** Regulation (EU) 2024/1689: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689 ; Regulation (EU) 2026/1744: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
 
 **Article 111 — non-retroactivity:** High-risk AI systems placed on the market before the enforcement deadline are exempt from the Act unless substantially modified afterward. This creates a two-tier market. Organisations that build governance-first are competing against those who shipped before the deadline under different rules. This specification is designed for the former — for whom the deadline is not an exit but a destination.
 

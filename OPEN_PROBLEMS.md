@@ -7,7 +7,7 @@ These are named as open problems rather than deferred features. They are structu
 ---
 
 ## Open problem 1 — reliance without reconstruction 
-Previously titled “The portable lawful commitment artifact”.
+Previously titled “The transferable lawful commitment artifact”.
 **Formulation:** How can a receiving institution verify a governed decision and act on it, without rebuilding it? Candidate approach: signed records with recipient-addressed encryption.
 
 **The concrete case:** A clinically valid decision is made. It must then move through dispensing, funding approval, and audit review. What exactly reaches the next domain that it can rely on directly, without reopening the prior act? In the current specification, the answer is a decision trace in the audit log — which the next domain must still interpret against its own governance context. That is reconstruction, not reliance.
@@ -18,13 +18,13 @@ Previously titled “The portable lawful commitment artifact”.
 
 ### The two-primitive framework
 
-Subsequent work by Peter Cranstone (3PMobile, April 2026) has identified the structural reason the five-layer architecture is insufficient here, and has defined two primitives that any solution must provide. This framework is incorporated into the specification with Peter's permission and is reproduced here in the terms he has established.
+Subsequent work by an external contributor (April 2026) has identified the structural reason the five-layer architecture is insufficient here, and has defined two primitives that any solution must provide. This framework is incorporated into the specification with that contributor's permission and is reproduced here in the terms they established.
 
 **The formation problem and the reliance problem are sequential constraints, not the same problem.**
 
 Most governance architectures — including this one at v0.1 — address formation: ensuring that when an agent acts, the decision is explicit, bounded, measurable, auditable, and certifiable. This is necessary. It is not sufficient.
 
-A certified decision is not automatically a reliable unit of action. When a certified decision crosses into a new domain — institutional, jurisdictional, or operational — one of three things typically occurs:
+A certified decision is not automatically a reliable unit of action. When a certified decision moves into a new domain — institutional, jurisdictional, or operational — one of three things typically occurs:
 
 - **Reinterpretation** — the receiving system evaluates the prior decision under its own policies and assumptions
 - **Reconstruction** — the receiving system replays the underlying evidence and re-derives the decision
@@ -38,7 +38,7 @@ In each case, the original decision has not survived intact. The system has not 
 
 **Primitive 1 — The human-resolution event (formation)**
 
-The first primitive is the bounded point at which machine ambiguity is resolved by a human contribution that is: specific rather than open-ended; measurable rather than impressionistic; liability-bearing rather than merely advisory; comparable across like cases; and certifiable as part of the system.
+The first primitive is the bounded point at which machine ambiguity is resolved by a human contribution that is: specific rather than open-ended; measurable rather than impressionistic; liability-holding rather than merely advisory; comparable across like cases; and certifiable as part of the system.
 
 This primitive solves the formation problem. It turns the human contribution from a procedural exception into a certifiable event. The current specification defines an escalation path in the validator mesh (Layer 3) for low-confidence decisions but does not yet define the human-resolution event as a first-class primitive with the properties above. This is a gap that v0.2 must address.
 
@@ -48,30 +48,30 @@ The second primitive is the output condition that must be satisfied if a certifi
 
 The decisive structural moment is the **reliance boundary** — the point at which a prior act must transition from being locally valid to being externally usable. It is the moment where a system must decide whether it can act without reopening the prior act. This is distinct from formation, validation, audit, and policy compliance. It is where many systems break. They produce decisions, but not units that hold.
 
-The central distinction, in Peter's formulation:
+The central distinction, in the contributor's formulation:
 
 > **decision ≠ standing**
 
-Certification produces decision quality but not decision persistence. A decision may be correct, justified, documented, signed, and auditable — and still fail as soon as it crosses into another domain that must reinterpret it before acting.
+Certification produces decision quality but not decision persistence. A decision may be correct, justified, documented, signed, and auditable — and still fail as soon as it moves into another domain that must reinterpret it before acting.
 
 ---
 
-### The portable explanation versus portable act distinction
+### The transferable explanation versus transferable act distinction
 
-A cryptographically signed artifact carrying the authorisation, purpose compatibility assessment, and confidence classification — such as a W3C Verifiable Credential — is a major step forward. But it remains, in precise terms, an evidence-bearing object. The receiving domain verifies the signature, reads the claims, and then decides whether to rely on them. There is still a moment of interpretation. The act is defensible; it is not yet standing.
+A cryptographically signed artifact that records the authorisation, purpose compatibility assessment, and confidence classification — such as a W3C Verifiable Credential — is a major step forward. But it remains, in precise terms, an evidence-holding object. The receiving domain verifies the signature, reads the claims, and then decides whether to rely on them. There is still a moment of interpretation. The act is defensible; it is not yet standing.
 
-In Peter's formulation, reproduced with permission:
+In the contributor's formulation, reproduced with permission:
 
-> "A cryptographically signed artifact carrying authorisation, purpose compatibility, and confidence is a major step forward — but it may still be an evidence-bearing object unless lawful commitment itself becomes the primary object of reliance. Not just a portable explanation of why the act should be trusted, but what must exist such that the act can be encountered as already standing."
+> "A cryptographically signed artifact recording authorisation, purpose compatibility, and confidence is a major step forward — but it may still be an evidence-holding object unless lawful commitment itself becomes the primary object of reliance. Not just a transferable explanation of why the act should be trusted, but what must exist such that the act can be encountered as already standing."
 
-This introduces a second failure mode: a decision can be valid at the point of binding and still fail once it crosses into another domain, because it degrades into something that must be re-evaluated rather than relied upon.
+This introduces a second failure mode: a decision can be valid at the point of binding and still fail once it moves into another domain, because it degrades into something that must be re-evaluated rather than relied upon.
 
 What is needed is a distinction between:
 
-- A **portable explanation** — an artifact that carries the evidence of why the act was valid, which the receiving domain evaluates and chooses to accept. W3C Verifiable Credentials achieve this.
-- A **portable act** — a commitment that the next domain encounters as already standing, without reopening the prior authorisation. The act itself is the primary object of reliance, not the evidence about the act.
+- A **transferable explanation** — an artifact that holds the evidence of why the act was valid, which the receiving domain evaluates and chooses to accept. W3C Verifiable Credentials achieve this.
+- A **transferable act** — a commitment that the next domain encounters as already standing, without reopening the prior authorisation. The act itself is the primary object of reliance, not the evidence about the act.
 
-This distinction is not merely technical. In the physical world, certain classes of legal instrument — notarised documents, court orders, registered titles — achieve the status of portable acts because a legal framework designates them as primary objects of reliance. For agentic AI systems, achieving equivalent status requires two things: a technical primitive that carries the commitment in verifiable form, and a regulatory framework that designates certain classes of governance decision as primary objects of reliance. The former can be specified now. The latter does not yet exist in DUAA or EU AI Act.
+This distinction is not merely technical. In the physical world, certain classes of legal instrument — notarised documents, court orders, registered titles — achieve the status of transferable acts because a legal framework designates them as primary objects of reliance. For agentic AI systems, achieving equivalent status requires two things: a technical primitive that holds the commitment in verifiable form, and a regulatory framework that designates certain classes of governance decision as primary objects of reliance. The former can be specified now. The latter does not yet exist in DUAA or EU AI Act.
 
 ---
 
@@ -79,13 +79,13 @@ This distinction is not merely technical. In the physical world, certain classes
 
 The five-layer architecture as specified addresses formation adequately at v0.1. It does not yet address reliance. Closing this gap requires:
 
-1. Defining the human-resolution event as a first-class primitive in the validator mesh escalation path (Layer 3) — with the properties of being specific, measurable, liability-bearing, comparable, and certifiable.
+1. Defining the human-resolution event as a first-class primitive in the validator mesh escalation path (Layer 3) — with the properties of being specific, measurable, liability-holding, comparable, and certifiable.
 
 2. Defining the reliance-ready unit as an output condition of the governance layer — not a technical container but a set of properties the output must satisfy for it to be accepted without reconstruction in a receiving domain.
 
-3. Defining the reliance boundary as a formal concept in the architecture — the structural moment where local validity must become external usability, and where the governance layer must produce a portable act rather than portable evidence.
+3. Defining the reliance boundary as a formal concept in the architecture — the structural moment where local validity must become external usability, and where the governance layer must produce a transferable act rather than transferable evidence.
 
-4. Identifying what regulatory recognition would need to exist — in ICO guidance, FCA rules, or primary legislation — for a governance output to constitute a primary object of reliance rather than portable evidence.
+4. Identifying what regulatory recognition would need to exist — in ICO guidance, FCA rules, or primary legislation — for a governance output to constitute a primary object of reliance rather than transferable evidence.
 
 ### A partial answer at the formation boundary — computational verifiability
 
@@ -95,7 +95,7 @@ This does not by itself solve Open Problem 1 — independent re-derivation estab
 
 ### The cross-tier interaction problem — a regulatory instantiation of the reliance boundary
 
-The Digital Omnibus package (March 2026) has created a specific and immediate version of this problem that does not require theoretical future scenarios to illustrate. The EU AI Act's Article 111 non-retroactivity clause creates a two-tier market: Tier 1 systems built governance-first, and Tier 2 systems deployed before December 2027 that are permanently exempt unless substantially modified.
+The Digital Omnibus on AI (Regulation (EU) 2026/1744) has created a specific and immediate version of this problem that does not require theoretical future scenarios to illustrate. The EU AI Act's Article 111 non-retroactivity clause creates a two-tier market: Tier 1 systems built governance-first, and Tier 2 systems deployed before December 2027 that are permanently exempt unless substantially modified.
 
 Agents do not respect regulatory tiers. A Tier 1 governed system will receive actions from Tier 2 ungoverned systems. Those actions arrive without a certifiable formation event, without a reliance-ready output, without a dependable unit. The Tier 1 system sits at exactly the reliance boundary described above — but the ungoverned domain on the other side is not a failure of design. It is a feature of the regulatory framework.
 
@@ -105,21 +105,21 @@ The governance layer's purpose compatibility gate (Layer 3) and system contract 
 
 The EU AI Act delay was intended to reduce governance urgency. The cross-tier interaction problem reverses that logic entirely for Tier 1 enterprises. The delay does not reduce the need for a governance layer. It makes the governance layer the only mechanism by which a compliant organisation can protect itself from the reconstruction tax imposed on it by the non-compliance of others.
 
-**What is needed:** Specification of how the Layer 3 purpose compatibility gate should handle incoming actions from unverified or ungoverned domains — including what confidence threshold applies, what escalation path is triggered, and how the decision is recorded in the audit trail. Legal analysis of whether a Tier 1 organisation bears liability for outcomes that originate in Tier 2 ungoverned agent actions received across a domain boundary. Practical implementation experience of cross-tier scenarios where the reconstruction tax is measurable.
+**What is needed:** Specification of how the Layer 3 purpose compatibility gate should handle incoming actions from unverified or ungoverned domains — including what confidence threshold applies, what escalation path is triggered, and how the decision is recorded in the audit trail. Legal analysis of whether a Tier 1 organisation is liable for outcomes that originate in Tier 2 ungoverned agent actions received across a domain boundary. Practical implementation experience of cross-tier scenarios where the reconstruction tax is measurable.
 
 **Update — June 2026:** LGT.io's reference implementation (truc) addresses the artifact layer of this problem through multi-recipient cryptographic addressability in the governed artifact format. A governance decision formed in one domain can be made readable by a receiving domain through a recipient addition rather than re-derivation — the formation event and the governed record are the same object. The record is held by the institution that formed it; the receiving domain verifies it locally and has the commitment as a single self-validating unit without reopening the prior act. The post-quantum cryptographic construction of the artifact format provides forward-security over the commitment lifetime. Architecture decision records are published at github.com/lgt-io/truc.
 
 This does not resolve the regulatory recognition problem. A technical formation primitive does not by itself make the resulting record a primary object of reliance under DUAA or EU AI Act. The standing question and the regulatory recognition question remain open. The truc artifact format is the strongest available candidate for the technical layer without claiming either question is closed. *(Wording revised November 2026 to align with the specification's "held by the institution, verifiable locally" framing; no change to substance.)*
 
-**Further refinement — the antecedent authority test (Peter Cranstone, April 2026):**
+**Further refinement — the antecedent authority test (external contributor, April 2026):**
 
-Subsequent discussion has sharpened the problem to a more precise formulation. The technical properties of a well-constructed governed artifact make it the strongest available carrier of a governance commitment, but the question of whether it constitutes a portable act rather than portable evidence depends on a test that is prior to technical capability.
+Subsequent discussion has sharpened the problem to a more precise formulation. The technical properties of a well-constructed governed artifact make it the strongest available carrier of a governance commitment, but the question of whether it constitutes a transferable act rather than transferable evidence depends on a test that is prior to technical capability.
 
 The test is: *does antecedent authority still exist as the operative basis that gives the artifact its force?*
 
 If the force of the artifact still derives from pointing back to a prior authorising act — the validator mesh decision, the purpose compatibility assessment, the human-resolution event — then however sophisticated the carrier, it remains a technically superior evidentiary object. The prior act is still doing the legal work.
 
-A portable act in the strong sense requires that antecedent authority has been exhausted at the decisive boundary such that the artifact itself becomes the sole surviving basis for reliance. Nothing upstream remains live. The object presented is non-referential — it no longer derives its force from what came before.
+A transferable act in the strong sense requires that antecedent authority has been exhausted at the decisive boundary such that the artifact itself becomes the sole surviving basis for reliance. Nothing upstream remains live. The object presented is non-referential — it no longer derives its force from what came before.
 
 **The decision context graph and the shared reality framing:**
 
@@ -139,7 +139,7 @@ Three domains have solved versions of this problem. Each required both a technic
 
 *International arbitral awards:* Under the New York Convention (1958), an arbitral award must be recognised by signatory states without re-examination of the merits. The antecedent authority of the tribunal and the validity of the proceedings are presumed exhausted. The award is a primary object of reliance across jurisdictions. Refusal is possible only on narrow, defined grounds.
 
-*Blockchain transaction finality:* A Bitcoin transaction buried under sufficient proof-of-work achieves antecedent authority exhaustion for the narrow question of whether the transaction occurred and in what order. The prior act — the signing — becomes irrelevant once the chain is long enough. The chain itself is the authority. This is limited to transaction ordering and does not carry purpose or legal standing, but the mechanism is analogous.
+*Blockchain transaction finality:* A Bitcoin transaction buried under sufficient proof-of-work achieves antecedent authority exhaustion for the narrow question of whether the transaction occurred and in what order. The prior act — the signing — becomes irrelevant once the chain is long enough. The chain itself is the authority. This is limited to transaction ordering and does not hold purpose or legal standing, but the mechanism is analogous.
 
 In every case, the pattern is the same: a technical mechanism that produces a self-validating artifact, plus a normative framework that designates the artifact as the source of authority. Neither element alone achieves it. The normative framework is what exhausts antecedent authority by common consent of the participating domains.
 
@@ -159,7 +159,7 @@ For deployments that cross jurisdictions, involve domains operating under differ
 
 ---
 
-*This problem was first articulated in the context of this specification by Peter Cranstone, 3PMobile, April 2026. The two-primitive framework — formation primitive and reliance-ready unit — the reconstruction tax concept, the reliance boundary, the portable explanation versus portable act distinction, and the antecedent authority test are Peter's formulations, developed in parallel with this specification and incorporated here with his permission. The cross-tier interaction problem as a regulatory instantiation of the reliance boundary, the decision context graph as superposition of relevant context collapsed to a confidence-weighted decision at the moment of action, and the shared reality framing of antecedent authority exhaustion were formulated by CJ Hodgson, LGT.io, April 2026. The identification of multi-recipient cryptographic addressability as the candidate technical primitive for the portable lawful commitment artifact, and the post-quantum forward-security property for long-lived commitments, are incorporated in the LGT.io reference implementation (truc) as of June 2026.*
+*This problem was first articulated in the context of this specification by an external contributor, April 2026. The two-primitive framework — formation primitive and reliance-ready unit — the reconstruction tax concept, the reliance boundary, the transferable explanation versus transferable act distinction, and the antecedent authority test are that contributor's formulations, developed in parallel with this specification and incorporated here with their permission. The cross-tier interaction problem as a regulatory instantiation of the reliance boundary, the decision context graph as superposition of relevant context collapsed to a confidence-weighted decision at the moment of action, and the shared reality framing of antecedent authority exhaustion were formulated by CJ Hodgson, LGT.io, April 2026. The identification of multi-recipient cryptographic addressability as the candidate technical primitive for the transferable lawful commitment artifact, and the post-quantum forward-security property for long-lived commitments, are incorporated in the LGT.io reference implementation (truc) as of June 2026.*
 
 ---
 
@@ -167,7 +167,7 @@ For deployments that cross jurisdictions, involve domains operating under differ
 
 **Formulation:** A governance decision valid at the time it was made may become invalid — or require re-evaluation — when the regulatory context changes after the commitment was entered into. The five-layer architecture as specified addresses the moment of action. It does not address the lifetime of the commitment.
 
-**The concrete case:** A SWAPS contract entered in 2026 carries a lawful basis assessment, a purpose compatibility determination, and a legitimate interests balancing test valid under the DUAA and EU AI Act as they stand today. That contract may run for ten or twenty years. The regulatory context will change. The ICO will publish new guidance. The EU AI Act will be revised. The organisations on both sides may restructure or change jurisdiction. The lawful basis that was valid in 2026 may require re-evaluation in 2031 — not because anything the parties did changed, but because the external regulatory environment moved around them.
+**The concrete case:** A SWAPS contract entered in 2026 includes a lawful basis assessment, a purpose compatibility determination, and a legitimate interests balancing test valid under the DUAA and EU AI Act as they stand today. That contract may run for ten or twenty years. The regulatory context will change. The ICO will publish new guidance. The EU AI Act will be revised. The organisations on both sides may restructure or change jurisdiction. The lawful basis that was valid in 2026 may require re-evaluation in 2031 — not because anything the parties did changed, but because the external regulatory environment moved around them.
 
 **Why this is structurally harder than the cross-domain problem:** The cross-domain problem (Open Problem 1) exists in a single regulatory moment — clinical and dispensing domains are governed by the same current regulation. The temporal validity problem requires the governance layer to maintain awareness of regulatory change over time and to flag when a previously valid commitment falls outside the current boundary due to external rather than internal changes.
 
