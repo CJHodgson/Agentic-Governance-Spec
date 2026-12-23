@@ -2,10 +2,10 @@
 
 **A technology-agnostic open specification for governing AI agent systems operating under the UK Data (Use and Access) Act 2025, UK GDPR, and EU AI Act — with a sovereignty-native reference implementation.**
 
-> **Regulatory note (updated April 2026):** The EU AI Act high-risk enforcement deadline has moved to December 2027 under the Digital Omnibus package. The DUAA is already in force. This specification treats the DUAA as the primary near-term regulatory driver and the EU AI Act as the medium-term destination. See the roadmap section for implications.
+> **Regulatory note (updated December 2026):** The application date for Annex III high-risk AI systems under the EU AI Act has moved to 2 December 2027 under the Digital Omnibus on AI (Regulation (EU) 2026/1744). The DUAA is already in force. This specification treats the DUAA as the primary near-term regulatory driver and the EU AI Act as the medium-term destination. See the roadmap section for implications.
 
 Status: Open specification — v0.1 draft, April 2026
-Maintainer: LGT.io
+Authorship: this specification is authored by LGT.io. truc is LGT.io's commercial implementation of it.
 Contributions: Welcome — see CONTRIBUTING.md
 Licence: Apache 2.0
 
@@ -15,13 +15,13 @@ Licence: Apache 2.0
 
 This specification defines a **governance layer for autonomous AI agents** — the component that sits between an agent and the systems it acts on, and decides whether the agent is permitted to proceed.
 
-When an agent is about to take an action — write a record, send a communication, execute a transaction, modify a system — the governance layer intercepts it before it happens. It checks whether the action is compatible with the purpose for which the underlying data was collected. It scores how reversible the action is. It authorises low-risk actions automatically, escalates ambiguous ones to a human, and blocks actions that exceed the confidence threshold for the risk involved. It records every decision — what the agent proposed, what evidence supported it, what was authorised or blocked, and why — in an audit trail whose integrity strength is itself a deployment-time, customer-selected choice, recorded as part of the permanent record.
+When an agent is about to take an action — write a record, send a communication, execute a transaction, modify a system — the governance layer intercepts it before it happens. It checks whether the action is compatible with the purpose for which the underlying data was collected. It scores how reversible the action is. It authorises low-risk actions automatically, escalates ambiguous ones to a human, and refuses actions that exceed the confidence threshold for the risk involved. It records every decision — what the agent proposed, what evidence supported it, what was allowed or refused, and why — in an audit trail whose integrity strength is itself a deployment-time, customer-selected choice, recorded as part of the permanent record.
 
 **The business case is straightforward.** Enterprises that deploy AI agents without this layer are accumulating silent liability — actions taken on data that cannot be justified under current UK law, audit trails that do not exist or cannot be trusted, and no mechanism to demonstrate human oversight when regulators or customers ask for it. The governance layer turns agent deployment from a legal liability into a defensible, auditable, commercially viable operation.
 
 **What it is not.** This is not a model safety layer. It does not evaluate whether an AI model is aligned or safe in general — that is a different and prior problem. It governs what a deployed agent is permitted to do in a specific operational context, against specific systems, with specific data. It operates at runtime, not at training time.
 
-**Relationship to other frameworks.** Microsoft's Agent Governance Toolkit (2026) addresses runtime security — policy enforcement, zero-trust identity, OWASP Agentic Top 10 risks. That toolkit and this specification are complementary: Microsoft's toolkit asks "is this action permitted under our security policies?" This specification asks "is this action lawful under UK and EU data regulation, and can we prove it?" An enterprise deploying agents in regulated UK or EU environments needs both. Critically, Microsoft's toolkit does not address the sovereignty requirements that UK and EU regulated enterprise procurement now demands — see the sovereignty constraint below.
+**Relationship to other frameworks.** Runtime-security toolkits for agents address policy enforcement, zero-trust identity and the risks listed in the OWASP Top 10 for Agentic Applications. Such toolkits and this specification are complementary: a security toolkit asks "is this action permitted under our security policies?" This specification asks "is this action lawful under UK and EU data regulation, and can we prove it?" An enterprise deploying agents in regulated UK or EU environments needs both. Security toolkits are not generally designed to meet the sovereignty requirements that UK and EU regulated enterprise procurement now demands — see the sovereignty constraint below.
 
 *New to the specification? [WORKED_EXAMPLE.md](WORKED_EXAMPLE.md) takes one invented agent action through all five layers, with a second variant that is escalated to a person, and three exercises. [STANDARDS_ALIGNMENT.md](STANDARDS_ALIGNMENT.md) opens with a table of the layers against the EU AI Act, the DUAA and ICO guidance, the NIST AI RMF and ISO/IEC 42001.*
 
@@ -39,13 +39,13 @@ Agentic AI systems break this model fundamentally. An agent does not have a fixe
 
 The DUAA's shift from "prove you are permitted" to "acceptable unless proven harmful" sounds like it creates headroom. In practice, for agentic systems, it creates silent compounding liability. The moment an agent chain produces a harmful outcome, the organisation must demonstrate retroactively that every data reuse across every agent hop was compatible with the original collection purpose. In most current deployments, that demonstration is impossible.
 
-The EU AI Act remains a significant governance driver, though its enforcement timeline has shifted. Under the Digital Omnibus package agreed by Parliament and Council in March 2026, the high-risk AI system deadline moved from August 2026 to December 2027, with AI embedded in medical devices moving to August 2028. This is not straightforward breathing room. Article 111's non-retroactivity clause means any high-risk AI system placed on the market before the deadline is exempt from the Act unless substantially modified afterward — creating a two-tier market in which organisations that deployed governance-first face competitors who did not, now operating under different rules indefinitely. The Act's requirements remain the destination: automated audit trails, documented governance processes, incident reporting, penalties up to 3% of global annual revenue. The deadline has moved. The architecture has not.
+The EU AI Act remains a significant governance driver, though its enforcement timeline has shifted. Under the Digital Omnibus on AI (Regulation (EU) 2026/1744), the high-risk AI system deadline moved from August 2026 to December 2027, with AI embedded in medical devices moving to August 2028. This is not straightforward breathing room. Under Article 111(2), the Act applies to operators of high-risk AI systems placed on the market or put into service before the date of application of Chapter III only if, from that date, those systems are subject to significant changes in their designs; providers and deployers of such systems intended for use by public authorities must in any case comply by 2 August 2030. This creates a two-tier market in which organisations that built governance-first face competitors whose earlier systems are outside the Act until they are significantly changed (source: STANDARDS_ALIGNMENT.md, "EU AI Act"). The Act's requirements remain the destination: automated audit trails, documented governance processes, incident reporting, penalties up to 3% of global annual revenue. The deadline has moved. The architecture has not.
 
 The two-tier market creates an immediate fourth forcing function that the delay itself generates. Agents do not respect regulatory tiers. A Tier 1 system — compliant, governed, with full audit trail and purpose compatibility assessment — will inevitably receive actions from Tier 2 systems that were deployed before the deadline and are exempt from governance requirements. Those Tier 2 systems produce no dependable unit, no reliance-ready output, no certifiable formation event. The Tier 1 system receives an action from an ungoverned domain and must decide whether to act on it.
 
 This is the cross-tier interaction problem. It cannot be solved by the Tier 2 system — that system has no governance requirement. It can only be solved by the Tier 1 system's governance layer, which must treat every incoming action from an ungoverned domain as unverified at the point of receipt. The reconstruction tax — the repeated cost of rebuilding confidence in a prior act that arrived without dependable provenance — falls entirely on the compliant organisation, not on the one that avoided compliance. The EU AI Act delay was intended to reduce governance urgency. The cross-tier interaction problem reverses that logic: for any Tier 1 enterprise operating in a mixed environment — which is every enterprise for the foreseeable future — the governance layer is more urgent now, not less.
 
-Every major platform vendor — ServiceNow, Salesforce, AWS, Microsoft, Oracle, IBM — has built governance tooling that addresses this from within their own platform boundaries. None provides a vendor-neutral layer that operates across heterogeneous legacy estates, scores action reversibility before execution, or maintains the cross-era system contract awareness that heterogeneous deployments require.
+Every major platform vendor has built governance tooling that addresses this from within their own platform boundaries. None provides a vendor-neutral layer that operates across heterogeneous legacy estates, scores action reversibility before execution, or maintains the cross-era system contract awareness that heterogeneous deployments require.
 
 This specification defines that layer.
 
@@ -82,7 +82,6 @@ This specification is technology-agnostic in its interface definitions. Any conf
 
 These constraints do not restrict the specification's technology-agnostic posture. They define the compliance context within which substrate selection for regulated deployments must be made. Implementations for non-regulated contexts are not subject to these constraints.
 
-The reference implementation (truc — see below) is built to satisfy these constraints by design, not by configuration.
 
 ---
 
@@ -101,7 +100,7 @@ The complete governance architecture for agentic systems comprises five componen
 - Streaming event feed: real-time notification when data relevant to active agent workflows changes
 - Cross-system identity resolution: canonical identifier for entities that appear under different identifiers in different systems
 
-**Prior art:** IBM watsonx.data + Confluent (March 2026) represents the current state of the art for this layer at enterprise scale.
+**Prior art:** Enterprise data-streaming and data-platform products announced in 2026 represent the current state of the art for this layer at enterprise scale.
 
 ---
 
@@ -125,7 +124,7 @@ The complete governance architecture for agentic systems comprises five componen
 
 ### Layer 3 — Governance primitive (validator mesh)
 
-**What it does:** Intercepts proposed agent actions before execution, validates them against the decision context and data substrate, scores their reversibility, assesses their purpose compatibility, and authorises or blocks execution based on configurable confidence thresholds.
+**What it does:** Intercepts proposed agent actions before execution, validates them against the decision context and data substrate, scores their reversibility, assesses their purpose compatibility, and allows, escalates or refuses execution based on configurable confidence thresholds.
 
 **Why it matters for compliance:** This is the layer that makes the DUAA compatible reuse assessment operational rather than documentary. Rather than assessing purpose compatibility after the fact, the validator mesh performs the assessment before the action executes — creating a real-time compliance gate rather than a retrospective justification process.
 
@@ -139,10 +138,10 @@ The complete governance architecture for agentic systems comprises five componen
 - Action proposal API: receive a proposed action with its context and evidence
 - Reversibility score: classification of the proposed action by reversibility class (read-only / idempotent / one-way / destructive)
 - Purpose compatibility assessment: evaluation of whether the action is compatible with the data collection purpose under DUAA
-- Authorisation decision: proceed / escalate / block, with reasoning recorded to the decision context layer
+- Authorisation decision: `ALLOW` / `ESCALATE` / `REFUSE` (the verdict words of the record, RECORD_FORMAT.md section 8; informally proceed / escalate / block), with reasoning recorded to the decision context layer
 - Circuit breaker: emergency halt mechanism for correlated anomalies across multiple agents
 
-**Prior art:** XBow's validator-gated execution primitive (2026) provides the conceptual foundation. AWS AgentCore Policy (Cedar engine) provides a partial implementation for AWS-native environments.
+**Prior art:** Validator-gated execution primitives published in 2026 provide the conceptual foundation. Policy engines native to a single cloud platform provide a partial implementation for environments built wholly on that platform.
 
 ---
 
@@ -150,12 +149,12 @@ The complete governance architecture for agentic systems comprises five componen
 
 **What it does:** Maintains a machine-readable record of the consistency contracts, failure modes, and rollback capabilities of every system in the enterprise estate — enabling the governance layer to broker safely across system boundaries.
 
-**Why it matters for compliance:** This layer addresses the era-boundary problem that no current vendor solves. An agent calling a 1990s ERP and a 2015 SaaS API in the same workflow is crossing systems with fundamentally different consistency models. The ERP assumes ACID transactions; the SaaS API assumes eventual consistency. Without knowing these contracts, the governance layer cannot determine whether an action that succeeds at the API level has actually completed, failed silently, or entered an indeterminate state.
+**Why it matters for compliance:** This layer addresses the era-boundary problem that no current vendor solves. An agent calling a 1990s ERP and a 2015 SaaS API in the same workflow is moving between systems with fundamentally different consistency models. The ERP assumes ACID transactions; the SaaS API assumes eventual consistency. Without knowing these contracts, the governance layer cannot determine whether an action that succeeds at the API level has actually completed, failed silently, or entered an indeterminate state.
 
 **Interface this layer must expose:**
 - System contract record: for each connected system, its consistency model (ACID / eventual / async), typical failure modes, rollback capability (full / partial / none), and latency profile
 - Era classification: which computing era the system originates from and what implicit assumptions that entails
-- Boundary protocol: when an agent action crosses from one consistency model to another, the synchronisation checkpoint required before proceeding
+- Boundary protocol: when an agent action moves from one consistency model to another, the synchronisation checkpoint required before proceeding
 
 ---
 
@@ -178,7 +177,7 @@ For implementations targeting regulated financial services specifically, the rel
 
 **Alternative design principle — file-format-native tamper-evidence:** A substrate that provides per-section cryptographic integrity at the file format level — such that any modification of the file is detectable on read, as a native property of the format rather than a secondary audit layer — satisfies Layer 5 without requiring a separate append-only record. Where such a substrate is used, Layers 2 and 5 collapse into a single artifact: the decision context graph is simultaneously the tamper-evident audit trail, and verification of the file is simultaneously verification of the audit record.
 
-This is a stronger property than the hash-chaining pattern. It removes the architectural dependency between the decision context store and the audit log, eliminates the synchronisation problem between them, and makes the audit trail intrinsic to the governance artifact rather than dependent on a parallel system. The LGT.io reference implementation (truc) implements this pattern: the governed artifact format carries file-format-native cryptographic integrity, collapsing Layers 2 and 5 into a single self-contained artifact. Future revisions of this specification will consider whether the separation of Layers 2 and 5 reflects an architectural necessity or an accident of the specification's derivation from prior art in systems where file-format-native integrity was not available.
+This is a stronger property than the hash-chaining pattern. It removes the architectural dependency between the decision context store and the audit log, eliminates the synchronisation problem between them, and makes the audit trail intrinsic to the governance artifact rather than dependent on a parallel system. RECORD_FORMAT.md defines an artifact format that follows this pattern, collapsing Layers 2 and 5 into a single self-contained artifact. Future revisions of this specification will consider whether the separation of Layers 2 and 5 reflects an architectural necessity or an accident of the specification's derivation from prior art in systems where file-format-native integrity was not available.
 
 **Interface this layer must expose:**
 - Append-only write: decision records written with cryptographic chaining (hash-chain pattern) or file-format-native integrity (collapsed Layer 2/5 pattern)
@@ -223,7 +222,7 @@ This specification does not define a specific implementation. It defines the int
 
 The specification itself is technology-agnostic — it can in principle be implemented on any graph database, any LLM, and any execution environment. The Apache 2.0 licence explicitly permits this and any organisation may build their own implementation on their preferred infrastructure.
 
-The reference implementation maintained by LGT.io (truc — github.com/lgt-io/truc) is built as a sovereignty-native substrate: one self-contained deployment unit (the truc binary plus a bundled graph engine), customer-controlled infrastructure, no required runtime connection to any LGT.io or third-party service, post-quantum cryptographic artifact format, and file-format-native tamper-evidence. This combination of properties satisfies the sovereignty constraint defined above for regulated UK and EU enterprise deployments. Other implementors are free to make different substrate choices within the technology-agnostic specification, subject to their own compliance requirements.
+Implementors may make any substrate choices within the technology-agnostic specification, subject to their own compliance requirements.
 
 It does not claim to solve every governance problem in agentic AI. It addresses the specific gap between what current vendor governance tooling provides and what the DUAA and EU AI Act require for organisations deploying agents across heterogeneous legacy estates.
 
@@ -235,19 +234,19 @@ It does not claim to solve every governance problem in agentic AI. It addresses 
 This document. Defines the five layers and their required interfaces. Does not specify implementation.
 
 **v0.2 (target: September 2026) — Reference implementation**
-A minimal working implementation of all five layers against a defined test environment, using truc as the decision context graph and a configurable validator mesh. Architecture decision records for the reference implementation are published at github.com/lgt-io/truc.
+A minimal working implementation of all five layers against a defined test environment, using a graph store as the decision context graph and a configurable validator mesh.
 
 **v0.3 (target: Q1 2027) — DUAA compliance toolkit**
 Tooling for purpose compatibility assessment and legitimate interests balancing, aligned with ICO guidance published under the DUAA. The DUAA is already in force and is the primary regulatory driver for UK deployments.
 
 **v1.0 (target: mid-2027) — EU AI Act readiness**
-Full compliance mapping and audit export capability aligned with EU AI Act enforcement requirements. Note: following the Digital Omnibus package (March 2026), the high-risk AI system deadline moved to December 2027. Article 111's non-retroactivity clause means systems placed on market before that date are exempt unless substantially modified. This specification is designed for organisations building governance-first — for whom the deadline is not an escape route but a destination.
+Full compliance mapping and audit export capability aligned with EU AI Act enforcement requirements. Note: following the Digital Omnibus on AI (Regulation (EU) 2026/1744, in force 27 July 2026), the application date for Annex III high-risk AI systems moved to 2 December 2027. Under Article 111(2), a high-risk AI system placed on the market or put into service before the date of application of Chapter III is brought within the Act only if it is significantly changed in design after that date, except that systems intended for use by public authorities must comply by 2 August 2030 (STANDARDS_ALIGNMENT.md, "EU AI Act"). This specification is designed for organisations building governance-first — for whom the deadline is not an escape route but a destination.
 
 ---
 
 ## Contributing
 
-This specification is maintained by LGT.io and welcomes contributions from practitioners, researchers, and organisations working on agentic governance.
+This specification welcomes contributions from practitioners, researchers, and organisations working on agentic governance.
 
 Contributions are particularly welcome in the following areas:
 
@@ -265,16 +264,16 @@ See CONTRIBUTING.md for guidance.
 This specification draws on the following published work and practitioner insight:
 
 - Ajit Jaokar, *Enterprise Context Graphs: Data and Decision as the Foundation for Institutional AI Agents*, Oxford University, March 2026 — foundational framework for the decision context layer
-- XBow practitioner insight on validator-gated execution and evidence trust over agent trust, 2026
-- Reuven Cohen, Cognitum — proof-gated execution architecture and hardware-level governance primitives
-- Peter Cranstone, 3PMobile — the two-primitive framework for formation and reliance (human-resolution event and reliance-ready unit), the reconstruction tax concept, the reliance boundary, the portable explanation versus portable act distinction, and the antecedent authority test. These formulations materially advanced the specification's treatment of cross-domain governance and are incorporated with Peter's permission.
-- Lorenzo Moriondo, tuned.org.uk — embeddings, vector retrieval, and evidence infrastructure research
+- Practitioner insight on validator-gated execution and evidence trust over agent trust, 2026
+- Practitioner work on proof-gated execution architecture and hardware-level governance primitives
+- A contributing practitioner — the two-primitive framework for formation and reliance (human-resolution event and reliance-ready unit), the reconstruction tax concept, the reliance boundary, the transferable explanation versus transferable act distinction, and the antecedent authority test. These formulations materially advanced the specification's treatment of cross-domain governance and are incorporated with that contributor's permission.
+- Research on embeddings, vector retrieval and evidence infrastructure
 - ICO guidance on DUAA purpose limitation and legitimate interests, April 2026
-- Anthropic Project Glasswing announcement, April 2026 — industry validation of the capability threshold and governance urgency
-- IBM + Confluent acquisition, March 2026 — enterprise data substrate for real-time agent governance
+- A public announcement of a frontier-model capability threshold, April 2026 — industry validation of the capability threshold and governance urgency
+- Public announcements of enterprise data-platform consolidation, March 2026 — enterprise data substrate for real-time agent governance
 - Technology review contributions to TECHNOLOGY_REVIEW.md — practitioner assessments of candidate substrates against the specification
 
-The coordination problem this specification addresses is documented in detail in a four-part series by CJ Hodgson on LinkedIn (April 2026). The cross-tier interaction problem as a regulatory instantiation of the reliance boundary, the decision context graph as superposition of relevant context collapsed to a confidence-weighted decision at the moment of action, and the shared reality framing of antecedent authority exhaustion were formulated by CJ Hodgson, LGT.io, April 2026.
+The coordination problem this specification addresses is documented in detail in a four-part series by CJ Hodgson on LinkedIn (April 2026). The cross-tier interaction problem as a regulatory instantiation of the reliance boundary, the decision context graph as superposition of relevant context collapsed to a confidence-weighted decision at the moment of action, and the shared reality framing of antecedent authority exhaustion were formulated by CJ Hodgson, April 2026.
 
 ---
 
@@ -282,9 +281,7 @@ The coordination problem this specification addresses is documented in detail in
 
 Apache 2.0. See LICENSE for full terms.
 
-This specification may be freely used, modified, and distributed. Commercial implementations built on this specification are permitted and encouraged. Attribution is appreciated but not required.
+This specification may be used, modified and distributed under the licence. Commercial implementations built on this specification are permitted and encouraged. Attribution is appreciated but not required.
 
 ---
 
-*LGT.io — sovereignty-native agentic governance for UK and EU enterprise*
-*lgt.io | chris@lgt.io*

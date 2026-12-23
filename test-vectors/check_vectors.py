@@ -231,6 +231,39 @@ for i, ((wn, wr), rec) in enumerate(zip(wrong, GO["reordered"])):
     eq("reordered encoding %d: hash differs from the defined order" % (i + 1), H(wb) != H(gb), True)
 
 
+# Edge cases the rule already decides: a missing or non-string system_id counts as the empty string,
+# a node with no labels has the empty kind, and a lower-case kind ("dataset") is not "Dataset".
+GE = V["graph_data_ordered_edge_cases"]
+NE, RE = GE["nodes"], GE["relationships"]
+ops_e = [n for n in NE if (n["labels"] or [""])[0] == "Operation"]
+eq("edge-case graph has an operation with no system_id and one with a non-string system_id",
+   (any("system_id" not in n["properties"] for n in ops_e), any(not isinstance(n["properties"].get("system_id", ""), str) for n in ops_e)), (True, True))
+eq("edge-case graph has a node with no labels and a node of kind dataset",
+   (any(n["labels"] == [] for n in NE), any(n["labels"][:1] == ["dataset"] for n in NE)), (True, True))
+eq("edge-case graph lists its nodes and relationships in the defined order", defined_order(NE, RE), (NE, RE))
+eq("edge-case operations: missing and non-string system_id come first, in operation_id order",
+   [n["node_id"] for n in ops_e], ["operation:intsys-a", "operation:nosys-b", "operation:aaa", "operation:z/1"])
+eq("edge-case other kinds: empty kind, then Record, then dataset",
+   [(n["labels"] or [""])[0] for n in NE if (n["labels"] or [""])[0] not in ("Dataset", "System", "Operation")], ["", "Record", "dataset"])
+geb = graph_bytes(NE, RE)
+eq("edge-case graph canonical encoding", geb, x(GE["deterministic_encoding_hex"]))
+eq("edge-case graph sha256", H(geb), x(GE["sha256_hex"]))
+def fold_key(n):  # wrong: kind compared without regard to case
+    kind = (n["labels"][0] if n["labels"] else "")
+    k = nkey(n); return nkey({**n, "labels": [kind.capitalize()]}) if kind.lower() == "dataset" else k
+wrong_e = [
+    sorted(NE, key=lambda n: (nkey(n)[0], n["node_id"].encode() if nkey(n)[0] == 2 else nkey(n)[1:])),
+    sorted(NE, key=fold_key),
+    [n for n in NE if not n["labels"]] + [n for n in NE if n["labels"]],
+]
+eq("three reordered edge-case encodings are given", len(GE["reordered"]), len(wrong_e))
+for i, (wn, rec) in enumerate(zip(wrong_e, GE["reordered"])):
+    wb = graph_bytes(wn, RE)
+    eq("edge-case reordered encoding %d: bytes" % (i + 1), wb, x(rec["deterministic_encoding_hex"]))
+    eq("edge-case reordered encoding %d: sha256" % (i + 1), H(wb), x(rec["sha256_hex"]))
+    eq("edge-case reordered encoding %d: hash differs from the defined order" % (i + 1), H(wb) != H(geb), True)
+
+
 # ---- outcome cases (document section 11): structure-level classification ----
 def classify(raw):
     """What the structure alone decides: INVALID (tree mismatch or a repeated section type),

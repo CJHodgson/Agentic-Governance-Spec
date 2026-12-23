@@ -64,7 +64,7 @@ Open a GitHub Issue first, describing what you want to contribute and why. This 
 Open a GitHub Issue labelled `legal-review`. Describe your professional context (legal practitioner, compliance officer, academic, etc.) so contributors can assess the basis for your input. Anonymous legal contributions are welcome but should be clearly marked as such.
 
 **For research contributions:**
-If you are contributing findings from academic or applied research, please include a reference to the underlying work. Lorenzo Moriondo's research at tuned.org.uk on embeddings and generative retrieval is an example of the kind of research contribution that strengthens the evidence infrastructure layer.
+If you are contributing findings from academic or applied research, please include a reference to the underlying work. Research on embeddings and generative retrieval is an example of the kind of research contribution that strengthens the evidence infrastructure layer.
 
 ---
 
@@ -115,7 +115,7 @@ We follow the Apache 2.0 licence for all contributions. By submitting a Pull Req
 
 The following areas are most urgently needed for the reference implementation milestone:
 
-- A working implementation of Layer 2 (decision context graph) demonstrating the client-side persistent graph pattern with versioned, auditable decision traces — the LGT.io reference implementation (truc, github.com/lgt-io/truc) is the primary vehicle for this work
+- A working implementation of Layer 2 (decision context graph) demonstrating the client-side persistent graph pattern with versioned, auditable decision traces
 - A purpose compatibility assessment function implementing the ICO's compatible reuse test
 - A minimal validator mesh implementation demonstrating deterministic graph-operation-based governance evaluation as an alternative to LLM-verifying-LLM
 - did:wba integration with Layer 5 (immutable audit trail)
@@ -125,5 +125,4 @@ If you are working on any of these, please open an Issue to coordinate and avoid
 
 ---
 
-*LGT.io — sovereignty-native agentic governance for UK and EU enterprise*
-*Maintained by CJ Hodgson | chris@lgt.io*
+*Maintained by @cjhodgson | OpenSpec@lgt.io*
